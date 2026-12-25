@@ -1,0 +1,59 @@
+{
+  "caseId": "direct-wallet-count",
+  "run": 3,
+  "recordedAt": "2026-12-25T08:57:46.960Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 2101,
+    "cacheRead": 12752,
+    "output": 778
+  },
+  "requestSha256": "f887bd22c444b1becd331ce7c04f44726f2fb8fd34201b57d3c2ea8b053e3bb1",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 7990,
+  "calls": [
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    },
+    {
+      "tool": "users_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"demo-user-1\",\n    \"name\": \"Demo User\",\n    \"email\": \"user@example.com\"\n  },\n  {\n    \"id\": \"demo-user-2\",\n    \"name\": \"Second User\",\n    \"email\": \"second@example.com\"\n  }\n]"
+    },
+    {
+      "tool": "accounts_get",
+      "args": {
+        "id": "10000000-0000-4000-8000-000000000002"
+      },
+      "isError": false,
+      "result": "{\n  \"bank\": null,\n  \"ownerId\": \"demo-user-1\",\n  \"description\": null,\n  \"isCredit\": false,\n  \"creditLimit\": null,\n  \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n  \"updatedAt\": null,\n  \"id\": \"10000000-0000-4000-8000-000000000002\",\n  \"name\": \"Cash\",\n  \"type\": \"cash\",\n  \"currency\": \"USD\",\n  \"initialBalance\": \"200.00\",\n  \"balance\": 270,\n  \"recentTransactions\": [\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000006\",\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": \"10000000-0000-4000-8000-000000000002\",\n      \"toAmount\": \"100.00\",\n      \"toCurrency\": \"USD\",\n      \"categoryId\": null,\n      \"description\": \"Cash exchange\",\n      \"status\": \"actual\",\n      \"planId\": null,\n      \"recurringTemplateId\": null,\n      \"createdById\": \"demo-user-1\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"updatedAt\": null,\n      \"type\": \"transfer\",\n      \"amount\": \"270.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-15\"\n    },\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000002\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": \"20000000-0000-4000-8000-000000000007\",\n      \"description\": \"Table lamp\",\n      \"status\": \"actual\",\n      \"planId\": null,\n      \"recurringTemplateId\": null,\n      \"createdById\": \"demo-user-1\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"updatedAt\": null,\n      \"id\": \"50000000-0000-4000-8000-000000000014\",\n      \"type\": \"expense\",\n      \"date\": \"2025-12-24\",\n      \"amount\": \"30.00\",\n      \"currency\": \"USD\"\n    }\n  ]\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/10000000-0000-4000-8000-000000000002",
+      "status": 200
+    }
+  ],
+  "finalText": "Your wallet (the **Cash** account) should hold **$270**, so your count of $240 is **$30 short**.\n\n| Date | What happened | Amount | Balance |\n|---|---|---|---|\n| Starting balance | | | $200 |\n| Dec 24, 2025 | Table lamp | −$30 | $170 |\n| Jan 15 (today) | Cash exchange from Everyday card (270 GEL) | +$100 | $270 |\n\nThese are the only two transactions on the account, so nothing recorded explains the gap. The lamp also cost $30, but it's already subtracted in the $270.\n\nDid you spend $30 in cash that isn't recorded yet, or did today's exchange give you less than $100? If you tell me what it was, I can record the expense. A correction to the exchange would mean replacing that entry, and I'd check with you before deleting it."
+}

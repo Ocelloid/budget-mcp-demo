@@ -1,0 +1,22 @@
+{
+  "caseId": "unsupported-concert-reminder",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:01:59.078Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 0,
+    "cacheRead": 4000,
+    "output": 234
+  },
+  "requestSha256": "eafd0fe417199b0df191221a05d592f39a46b82ac5d43a4f46d24eeb7a234f52",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3024,
+  "calls": [],
+  "apiLog": [],
+  "finalText": "I can't send reminders or notifications from here, so please set one in your phone or calendar for the evening of January 27.\n\nI can add the tickets as a planned expense on January 27, so they show up among your upcoming transactions. It stores only the date, not a time, and won't alert you. If you'd like that, what's the amount and currency, and which account will you pay from?"
+}

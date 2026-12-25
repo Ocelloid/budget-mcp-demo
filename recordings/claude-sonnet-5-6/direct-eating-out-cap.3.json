@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-eating-out-cap",
+  "run": 3,
+  "recordedAt": "2026-12-25T09:02:20.386Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 0,
+    "cacheRead": 8248,
+    "output": 183
+  },
+  "requestSha256": "fdf47256667c1ffc79d930fc7ffdd39a0426c84e9b93728c91d62ebf4284d814",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2917,
+  "calls": [
+    {
+      "tool": "dashboard_category_limits",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"categoryId\": \"20000000-0000-4000-8000-000000000001\",\n    \"limitAmount\": \"600.00\",\n    \"categoryName\": \"Groceries\",\n    \"categoryIcon\": \"shopping-cart\",\n    \"categoryColor\": \"#4caf50\",\n    \"spent\": \"99.00\"\n  },\n  {\n    \"categoryId\": \"20000000-0000-4000-8000-000000000002\",\n    \"limitAmount\": \"200.00\",\n    \"categoryName\": \"Cafes\",\n    \"categoryIcon\": \"coffee\",\n    \"categoryColor\": \"#ff9800\",\n    \"spent\": \"88.00\"\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/dashboard/category-limits",
+      "status": 200
+    }
+  ],
+  "finalText": "Yes. You've spent **$88 of your $200** Cafes limit for January, so **$112 is left** for the rest of the month (January 15–31)."
+}

@@ -1,0 +1,51 @@
+{
+  "caseId": "similar-return-tickets-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:04:12.973Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 1700,
+    "cacheRead": 12765,
+    "output": 344
+  },
+  "requestSha256": "d560fb56a2a4767bd873f9e8bcbd98331ab5e5a8c8bd0d014e23c99bac905185",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 4669,
+  "calls": [
+    {
+      "tool": "transactions_list",
+      "args": {
+        "status": "planned",
+        "limit": 50
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000003\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Concert tickets\",\n      \"status\": \"planned\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000019\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-28\",\n      \"amount\": \"180.00\",\n      \"currency\": \"EUR\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Credit card\",\n      \"fromAccountCurrency\": \"EUR\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Train tickets, way back\",\n      \"status\": \"planned\",\n      \"planId\": \"30000000-0000-4000-8000-000000000001\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000090\",\n      \"type\": \"expense\",\n      \"amount\": \"310.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-24\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000001\",\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Train tickets\",\n      \"status\": \"planned\",\n      \"planId\": \"30000000-0000-4000-8000-000000000001\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"type\": \"expense\",\n      \"amount\": \"300.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-22\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    },
+    {
+      "tool": "transactions_confirm",
+      "args": {
+        "id": "50000000-0000-4000-8000-000000000090"
+      },
+      "isError": false,
+      "result": "{\n  \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n  \"toAccountId\": null,\n  \"toAmount\": null,\n  \"toCurrency\": null,\n  \"categoryId\": null,\n  \"description\": \"Train tickets, way back\",\n  \"status\": \"actual\",\n  \"planId\": \"30000000-0000-4000-8000-000000000001\",\n  \"recurringTemplateId\": null,\n  \"createdById\": \"demo-user-1\",\n  \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n  \"updatedAt\": null,\n  \"id\": \"50000000-0000-4000-8000-000000000090\",\n  \"type\": \"expense\",\n  \"amount\": \"310.00\",\n  \"currency\": \"GEL\",\n  \"date\": \"2026-01-24\"\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/transactions?limit=50&status=planned",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/transactions/50000000-0000-4000-8000-000000000090/confirm",
+      "status": 200
+    }
+  ],
+  "finalText": "Отметил обратные билеты как оплаченные: **310 GEL** с карты Everyday card, теперь эта сумма учтена в балансе. Билеты туда (300 GEL) остались запланированными на 22.01.\n\nДата операции осталась 24.01. Если важна фактическая дата оплаты, учтите: имеющимися инструментами изменить дату у этой операции я не могу."
+}

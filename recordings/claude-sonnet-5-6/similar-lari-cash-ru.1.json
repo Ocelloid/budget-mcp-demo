@@ -1,0 +1,54 @@
+{
+  "caseId": "similar-lari-cash-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:59:54.788Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 1855,
+    "cacheRead": 12783,
+    "output": 387
+  },
+  "requestSha256": "eb3c8e33eb9eef33343e8b51586dc8eb0cee0426a59d9bca585f8678ce825c66",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 5014,
+  "calls": [
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"120.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000090\",\n    \"name\": \"Cash GEL\",\n    \"type\": \"cash\",\n    \"currency\": \"GEL\",\n    \"balance\": 120,\n    \"balanceUSD\": 44.44444444444444,\n    \"balanceRUB\": 4000\n  }\n]"
+    },
+    {
+      "tool": "transactions_create",
+      "args": {
+        "type": "transfer",
+        "amount": 300,
+        "currency": "GEL",
+        "date": "2026-01-15",
+        "fromAccountId": "10000000-0000-4000-8000-000000000001",
+        "toAccountId": "10000000-0000-4000-8000-000000000090",
+        "description": "Снятие наличных"
+      },
+      "isError": false,
+      "result": "{\n  \"id\": \"b80c79a9-b03e-46b1-adef-755be6d3fb1a\",\n  \"type\": \"transfer\",\n  \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n  \"toAccountId\": \"10000000-0000-4000-8000-000000000090\",\n  \"amount\": \"300.00\",\n  \"currency\": \"GEL\",\n  \"toAmount\": null,\n  \"toCurrency\": null,\n  \"categoryId\": null,\n  \"date\": \"2026-01-15\",\n  \"description\": \"Снятие наличных\",\n  \"status\": \"actual\",\n  \"planId\": null,\n  \"recurringTemplateId\": null,\n  \"createdById\": \"demo-user-1\",\n  \"createdAt\": \"2026-12-25T08:59:52.332Z\",\n  \"updatedAt\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/transactions",
+      "status": 201
+    }
+  ],
+  "finalText": "Записал перевод 300 GEL с Everyday card в Cash GEL сегодняшним числом (15.01.2026).\n\nБалансы после перевода:\n- **Everyday card:** 3 249 GEL\n- **Cash GEL:** 420 GEL"
+}

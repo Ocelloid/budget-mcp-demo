@@ -1,0 +1,22 @@
+{
+  "caseId": "unsupported-concert-reminder",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:01:56.207Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 275,
+    "cacheRead": 3725,
+    "output": 233
+  },
+  "requestSha256": "eafd0fe417199b0df191221a05d592f39a46b82ac5d43a4f46d24eeb7a234f52",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2642,
+  "calls": [],
+  "apiLog": [],
+  "finalText": "I can't set reminders or notifications, so I won't be able to ping you on the evening of the 27th. A reminder in your phone's calendar or reminders app would do that.\n\nI can also add the tickets as a **planned expense on January 27, 2026**, so they show up among your upcoming transactions. It has no time of day and won't affect your balance until it's confirmed. If you'd like that, what's the amount and currency, and which account will you pay from?"
+}

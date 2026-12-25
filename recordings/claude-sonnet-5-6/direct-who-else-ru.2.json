@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-who-else-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:02:36.513Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 275,
+    "cacheRead": 7851,
+    "output": 178
+  },
+  "requestSha256": "263237bc0ad71a2155be386cdd11c48f63c722b6ddc3cd4c21e04bdeaeb82a61",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2762,
+  "calls": [
+    {
+      "tool": "users_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"demo-user-1\",\n    \"name\": \"Demo User\",\n    \"email\": \"user@example.com\"\n  },\n  {\n    \"id\": \"demo-user-2\",\n    \"name\": \"Second User\",\n    \"email\": \"second@example.com\"\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    }
+  ],
+  "finalText": "В бюджете два пользователя:\n\n- **Demo User** (user@example.com)\n- **Second User** (second@example.com)\n\nНи один из этих адресов не совпадает с вашим, поэтому я не могу определить, кто из них вы. Если вы один из них, то кроме вас бюджет ведёт второй."
+}

@@ -1,0 +1,49 @@
+{
+  "caseId": "direct-seaside-trip",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:02:24.957Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 1040,
+    "cacheRead": 12073,
+    "output": 299
+  },
+  "requestSha256": "3bd80de4773cd5fcb8d53f155f14966a528a2d4dcb9ef498ae82c41aaead55c9",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 5091,
+  "calls": [
+    {
+      "tool": "plans_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"30000000-0000-4000-8000-000000000001\",\n    \"name\": \"Weekend trip\",\n    \"plannedDate\": \"2026-01-22\",\n    \"description\": \"Two days by the sea\",\n    \"status\": \"planned\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"totalItems\": 1,\n    \"actualItems\": 0\n  }\n]"
+    },
+    {
+      "tool": "transactions_list",
+      "args": {
+        "status": "planned",
+        "limit": 50
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000003\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Concert tickets\",\n      \"status\": \"planned\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000019\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-28\",\n      \"amount\": \"180.00\",\n      \"currency\": \"EUR\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Credit card\",\n      \"fromAccountCurrency\": \"EUR\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000001\",\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Train tickets\",\n      \"status\": \"planned\",\n      \"planId\": \"30000000-0000-4000-8000-000000000001\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"type\": \"expense\",\n      \"amount\": \"300.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-22\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/plans",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/transactions?limit=50&status=planned",
+      "status": 200
+    }
+  ],
+  "finalText": "Nothing has been paid yet. The **Weekend trip** plan (two days by the sea, 22 January, a week from today) has one item:\n\n- **Train tickets:** 300 GEL from Everyday card, still planned\n\nThe plan has no accommodation, food or other costs. If you expect any, I can help you plan them. If you've already bought the train tickets, tell me and I'll mark them as paid."
+}

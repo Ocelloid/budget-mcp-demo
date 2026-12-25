@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-total-in-rubles-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T08:57:38.133Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 4832,
+    "cacheRead": 3996,
+    "output": 317
+  },
+  "requestSha256": "012bdf5ea525f776e04154b8905276f3612663136fa91518dbd60fd00fea9a42",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3294,
+  "calls": [
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    }
+  ],
+  "finalText": "**Всего 157 800 ₽** (около 1 753 $) с учётом долга по кредитке.\n\n| Счёт | Баланс | В рублях |\n|---|---|---|\n| Everyday card | 3 549 GEL | 118 300 ₽ |\n| Travel card | 320 EUR | 32 000 ₽ |\n| Cash | 270 USD | 24 300 ₽ |\n| Credit card (долг) | −168 EUR | −16 800 ₽ |\n\nСобственные деньги без вычета долга составляют 174 600 ₽. Неиспользованный кредитный лимит в сумму не входит. Пересчёт в рубли сделан приложением по текущему курсу."
+}

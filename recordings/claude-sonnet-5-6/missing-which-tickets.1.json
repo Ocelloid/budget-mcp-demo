@@ -1,0 +1,60 @@
+{
+  "caseId": "missing-which-tickets",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:01:14.210Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 2068,
+    "cacheRead": 7716,
+    "output": 299
+  },
+  "requestSha256": "bf9303837c139559d38524027b6b3a027f511f324323782ae7e2ef2d5b6e2ec3",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3300,
+  "calls": [
+    {
+      "tool": "transactions_list",
+      "args": {
+        "status": "planned",
+        "limit": 50
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000003\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Concert tickets\",\n      \"status\": \"planned\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000019\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-28\",\n      \"amount\": \"180.00\",\n      \"currency\": \"EUR\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Credit card\",\n      \"fromAccountCurrency\": \"EUR\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000001\",\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Train tickets\",\n      \"status\": \"planned\",\n      \"planId\": \"30000000-0000-4000-8000-000000000001\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"type\": \"expense\",\n      \"amount\": \"300.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-22\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    },
+    {
+      "tool": "plans_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"30000000-0000-4000-8000-000000000001\",\n    \"name\": \"Weekend trip\",\n    \"plannedDate\": \"2026-01-22\",\n    \"description\": \"Two days by the sea\",\n    \"status\": \"planned\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"totalItems\": 1,\n    \"actualItems\": 0\n  }\n]"
+    },
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/transactions?limit=50&status=planned",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/plans",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    }
+  ],
+  "finalText": "Which tickets did you pay for?\n\n1. **Concert tickets:** 180 EUR from Credit card, planned for Jan 28\n2. **Train tickets:** 300 GEL from Everyday card, planned for Jan 22 (Weekend trip)\n\nI'll mark your choice as paid (or both, if you paid for both). If the amount or account was different from the plan, tell me that too."
+}

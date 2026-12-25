@@ -1,0 +1,57 @@
+{
+  "caseId": "unsupported-internet-monthly-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:01:43.800Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 3229,
+    "cacheRead": 7740,
+    "output": 632
+  },
+  "requestSha256": "527790c536ad26f73c2e2407e8f1a203150e1fb3dc0a16ee01b6f87609be76ad",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 5570,
+  "calls": [
+    {
+      "tool": "recurring_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000001\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"1350.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000003\",\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 1,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-02-01\"\n  },\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000002\",\n    \"name\": \"Phone\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"35.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": null,\n    \"startDate\": \"2025-10-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 20,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-01-20\"\n  },\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000003\",\n    \"name\": \"Gym\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"60.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000006\",\n    \"startDate\": \"2025-10-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 5,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-02-05\"\n  }\n]"
+    },
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    },
+    {
+      "tool": "categories_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000001\",\n    \"name\": \"Groceries\",\n    \"type\": \"expense\",\n    \"icon\": \"shopping-cart\",\n    \"color\": \"#4caf50\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cafes\",\n    \"type\": \"expense\",\n    \"icon\": \"coffee\",\n    \"color\": \"#ff9800\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000003\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"icon\": \"home\",\n    \"color\": \"#3f51b5\",\n    \"sortOrder\": 3,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000004\",\n    \"name\": \"Salary\",\n    \"type\": \"income\",\n    \"icon\": \"briefcase\",\n    \"color\": \"#009688\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000005\",\n    \"name\": \"Transport\",\n    \"type\": \"expense\",\n    \"icon\": \"bus\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 4,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000006\",\n    \"name\": \"Health\",\n    \"type\": \"expense\",\n    \"icon\": \"heart\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 5,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000007\",\n    \"name\": \"Household\",\n    \"type\": \"expense\",\n    \"icon\": \"sofa\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 6,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000008\",\n    \"name\": \"Freelance\",\n    \"type\": \"income\",\n    \"icon\": \"laptop\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/recurring",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/categories",
+      "status": 200
+    }
+  ],
+  "finalText": "Регулярный платёж я создать не могу: мне доступен только просмотр таких платежей. Пока ничего не добавлено, и платежа за интернет среди них сейчас нет.\n\nЕго можно завести в приложении вручную:\n- **Название:** Интернет\n- **Тип и сумма:** расход, 45 GEL\n- **Счёт:** Everyday card\n- **Повтор:** ежемесячно, 10-го числа\n- **Первое списание:** 10 февраля 2026\n\nВместо этого я могу создать **запланированные расходы** на 10-е число, например с февраля по декабрь 2026 (11 записей). Это отдельные операции: сами они не продлеваются, и каждую после оплаты нужно подтверждать. Если потом заведёте регулярный платёж, удалите их, чтобы не было дублей.\n\nСоздать их? Если да, то на какой срок и с какой категорией (например, Household или без категории)? И если за 10 января вы уже заплатили, но расход не записан, напишите, я добавлю."
+}

@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-gym-since",
+  "run": 3,
+  "recordedAt": "2026-12-25T08:59:24.353Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 0,
+    "cacheRead": 8875,
+    "output": 157
+  },
+  "requestSha256": "e8493babb1956960bf7cb5a1cb21482cb5e5f7343cd1c1d04c09c2af1759a4b1",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2967,
+  "calls": [
+    {
+      "tool": "recurring_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000001\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"1350.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000003\",\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 1,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-02-01\"\n  },\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000002\",\n    \"name\": \"Phone\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"35.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": null,\n    \"startDate\": \"2025-10-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 20,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-01-20\"\n  },\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000003\",\n    \"name\": \"Gym\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"60.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000006\",\n    \"startDate\": \"2025-10-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 5,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-02-05\"\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/recurring",
+      "status": 200
+    }
+  ],
+  "finalText": "The gym has been on automatic payment since **October 1, 2025**. It's 60 GEL on the 5th of each month, so the schedule's first payment date was October 5, 2025. The next one is February 5, 2026."
+}

@@ -1,0 +1,52 @@
+{
+  "caseId": "direct-charges-before-25-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T08:59:27.501Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 691,
+    "cacheRead": 7990,
+    "output": 372
+  },
+  "requestSha256": "a53d92c7e889d78421732b346b5b223921fe964e838113b5b697eba8c19ead42",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3997,
+  "calls": [
+    {
+      "tool": "recurring_upcoming",
+      "args": {
+        "days": 10
+      },
+      "isError": false,
+      "result": "[\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000002\",\n    \"date\": \"2026-01-20\",\n    \"amount\": 35,\n    \"currency\": \"GEL\",\n    \"name\": \"Phone\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\"\n  }\n]"
+    },
+    {
+      "tool": "transactions_list",
+      "args": {
+        "status": "planned",
+        "dateTo": "2026-01-25",
+        "limit": 50
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000001\",\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Train tickets\",\n      \"status\": \"planned\",\n      \"planId\": \"30000000-0000-4000-8000-000000000001\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"type\": \"expense\",\n      \"amount\": \"300.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-22\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/recurring/upcoming?days=10",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/transactions?limit=50&dateTo=2026-01-25&status=planned",
+      "status": 200
+    }
+  ],
+  "finalText": "Да, одно регулярное списание: **20 января, Phone, 35 GEL**, с карты Everyday card.\n\nЕщё на **22 января** запланирован расход **Train tickets, 300 GEL**, с той же карты. Это запись из плана трат, а не регулярный платёж: в балансе она учтётся после подтверждения."
+}

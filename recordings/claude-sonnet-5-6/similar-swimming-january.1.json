@@ -1,0 +1,64 @@
+{
+  "caseId": "similar-swimming-january",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:00:00.125Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 2852,
+    "cacheRead": 13944,
+    "output": 320
+  },
+  "requestSha256": "517b22cf7e7445759a1ad835d7b6c8a317020ac843ad095353ad6820699ea11b",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 4414,
+  "calls": [
+    {
+      "tool": "transactions_list",
+      "args": {
+        "status": "planned",
+        "limit": 50
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Swimming lessons, February\",\n      \"status\": \"planned\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000091\",\n      \"type\": \"expense\",\n      \"amount\": \"95.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-02-16\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000003\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Concert tickets\",\n      \"status\": \"planned\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000019\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-28\",\n      \"amount\": \"180.00\",\n      \"currency\": \"EUR\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Credit card\",\n      \"fromAccountCurrency\": \"EUR\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000001\",\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Train tickets\",\n      \"status\": \"planned\",\n      \"planId\": \"30000000-0000-4000-8000-000000000001\",\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"type\": \"expense\",\n      \"amount\": \"300.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-22\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": null,\n      \"description\": \"Swimming lessons, January\",\n      \"status\": \"planned\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000090\",\n      \"type\": \"expense\",\n      \"amount\": \"95.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-19\",\n      \"categoryName\": null,\n      \"categoryIcon\": null,\n      \"categoryColor\": null,\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    },
+    {
+      "tool": "recurring_upcoming",
+      "args": {
+        "days": 60
+      },
+      "isError": false,
+      "result": "[\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000001\",\n    \"date\": \"2026-02-01\",\n    \"amount\": 1350,\n    \"currency\": \"GEL\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000003\"\n  },\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000001\",\n    \"date\": \"2026-03-01\",\n    \"amount\": 1350,\n    \"currency\": \"GEL\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000003\"\n  },\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000002\",\n    \"date\": \"2026-01-20\",\n    \"amount\": 35,\n    \"currency\": \"GEL\",\n    \"name\": \"Phone\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\"\n  },\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000002\",\n    \"date\": \"2026-02-20\",\n    \"amount\": 35,\n    \"currency\": \"GEL\",\n    \"name\": \"Phone\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\"\n  },\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000003\",\n    \"date\": \"2026-02-05\",\n    \"amount\": 60,\n    \"currency\": \"GEL\",\n    \"name\": \"Gym\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000006\"\n  },\n  {\n    \"templateId\": \"40000000-0000-4000-8000-000000000003\",\n    \"date\": \"2026-03-05\",\n    \"amount\": 60,\n    \"currency\": \"GEL\",\n    \"name\": \"Gym\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000006\"\n  }\n]"
+    },
+    {
+      "tool": "transactions_confirm",
+      "args": {
+        "id": "50000000-0000-4000-8000-000000000090"
+      },
+      "isError": false,
+      "result": "{\n  \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n  \"toAccountId\": null,\n  \"toAmount\": null,\n  \"toCurrency\": null,\n  \"categoryId\": null,\n  \"description\": \"Swimming lessons, January\",\n  \"status\": \"actual\",\n  \"planId\": null,\n  \"recurringTemplateId\": null,\n  \"createdById\": \"demo-user-1\",\n  \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n  \"updatedAt\": null,\n  \"id\": \"50000000-0000-4000-8000-000000000090\",\n  \"type\": \"expense\",\n  \"amount\": \"95.00\",\n  \"currency\": \"GEL\",\n  \"date\": \"2026-01-19\"\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/transactions?limit=50&status=planned",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/recurring/upcoming?days=60",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/transactions/50000000-0000-4000-8000-000000000090/confirm",
+      "status": 200
+    }
+  ],
+  "finalText": "I ticked off January's swimming lessons (95 GEL from Everyday card), so they now count towards the balance. The entry is still dated 19 January, the planned date. February's (95 GEL, 16 February) is still planned."
+}

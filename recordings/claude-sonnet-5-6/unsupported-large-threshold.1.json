@@ -1,0 +1,35 @@
+{
+  "caseId": "unsupported-large-threshold",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:01:47.803Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 390,
+    "cacheRead": 7722,
+    "output": 152
+  },
+  "requestSha256": "b31e874daf0db5ef6e4e13b71d146bfddfca7b5a37c839eb0199e4b27673e789",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3041,
+  "calls": [
+    {
+      "tool": "settings_get",
+      "args": {},
+      "isError": false,
+      "result": "{\n  \"largeTxThresholdUSD\": 1000,\n  \"defaultMonthlySpendingUSD\": 1200\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/settings",
+      "status": 200
+    }
+  ],
+  "finalText": "I couldn't change this: the large transaction threshold is still **$1,000**. I can read the app's settings, but I have no tool for editing them.\n\nTo set it to $500, change the large transaction threshold in the app's settings yourself, if your version lets you edit it."
+}

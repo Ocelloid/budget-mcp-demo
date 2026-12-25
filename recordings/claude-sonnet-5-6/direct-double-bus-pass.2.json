@@ -1,0 +1,52 @@
+{
+  "caseId": "direct-double-bus-pass",
+  "run": 2,
+  "recordedAt": "2026-12-25T08:58:43.936Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 118,
+    "cacheRead": 13576,
+    "output": 264
+  },
+  "requestSha256": "249f3a6c92edb501e8bdd4d61992310a32d22fe9ed35f56ae203d03d28c61da7",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3962,
+  "calls": [
+    {
+      "tool": "transactions_list",
+      "args": {
+        "dateFrom": "2026-01-10",
+        "dateTo": "2026-01-10",
+        "limit": 50
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000003\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": \"20000000-0000-4000-8000-000000000005\",\n      \"description\": \"Bus pass\",\n      \"status\": \"actual\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000017\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-10\",\n      \"amount\": \"15.00\",\n      \"currency\": \"EUR\",\n      \"categoryName\": \"Transport\",\n      \"categoryIcon\": \"bus\",\n      \"categoryColor\": \"#607d8b\",\n      \"fromAccountName\": \"Credit card\",\n      \"fromAccountCurrency\": \"EUR\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    },\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000003\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": \"20000000-0000-4000-8000-000000000005\",\n      \"description\": \"Bus pass\",\n      \"status\": \"actual\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000016\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-10\",\n      \"amount\": \"15.00\",\n      \"currency\": \"EUR\",\n      \"categoryName\": \"Transport\",\n      \"categoryIcon\": \"bus\",\n      \"categoryColor\": \"#607d8b\",\n      \"fromAccountName\": \"Credit card\",\n      \"fromAccountCurrency\": \"EUR\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    },
+    {
+      "tool": "transactions_delete",
+      "args": {
+        "id": "50000000-0000-4000-8000-000000000017"
+      },
+      "isError": false,
+      "result": "{\n  \"success\": true\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/transactions?limit=50&dateFrom=2026-01-10&dateTo=2026-01-10",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/transactions/50000000-0000-4000-8000-000000000017",
+      "status": 200
+    }
+  ],
+  "finalText": "I removed the duplicate bus pass from Saturday, January 10. One €15.00 Transport expense on your Credit card remains."
+}

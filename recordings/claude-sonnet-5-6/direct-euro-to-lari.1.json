@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-euro-to-lari",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:04:52.247Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 357,
+    "cacheRead": 7719,
+    "output": 134
+  },
+  "requestSha256": "74a7c6392ce47ce5827acb920419d4da245a77182792a8acf2f08648e5e3d14c",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2661,
+  "calls": [
+    {
+      "tool": "exchange_rates",
+      "args": {},
+      "isError": false,
+      "result": "{\n  \"USD\": 1,\n  \"RUB\": 90,\n  \"EUR\": 0.9,\n  \"GEL\": 2.7\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/exchange/rates",
+      "status": 200
+    }
+  ],
+  "finalText": "€100 is about **300 GEL** at the app's current rate (1 EUR = 3 GEL). A bank or exchange office will probably give a bit less because of their spread."
+}

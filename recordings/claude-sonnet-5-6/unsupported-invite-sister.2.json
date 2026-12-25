@@ -1,0 +1,35 @@
+{
+  "caseId": "unsupported-invite-sister",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:01:55.137Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 165,
+    "cacheRead": 7974,
+    "output": 240
+  },
+  "requestSha256": "05a6a518e689342f40223267cb8a72ae531fb72d385620be26ee52e85ee41ae6",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3537,
+  "calls": [
+    {
+      "tool": "users_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"demo-user-1\",\n    \"name\": \"Demo User\",\n    \"email\": \"user@example.com\"\n  },\n  {\n    \"id\": \"demo-user-2\",\n    \"name\": \"Second User\",\n    \"email\": \"second@example.com\"\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    }
+  ],
+  "finalText": "I can't give anyone access from here. My tools let me view users, but not invite them, add them or change permissions.\n\nThere are two users listed now:\n- Demo User (user@example.com)\n- Second User (second@example.com)\n\nIf the second one is your sister, she's already listed, though I can't check what she can access or whether she can sign in. If not, look for an invite or user management option in the app's settings, or ask whoever runs the app to add her."
+}

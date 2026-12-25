@@ -1,0 +1,35 @@
+{
+  "caseId": "unsupported-pets-category",
+  "run": 3,
+  "recordedAt": "2026-12-25T09:01:40.909Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 1099,
+    "cacheRead": 7976,
+    "output": 171
+  },
+  "requestSha256": "b1672fef4575abaf326e0055903fcf761c8a12f7d29e0adf68b591e213c373f5",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2774,
+  "calls": [
+    {
+      "tool": "categories_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000001\",\n    \"name\": \"Groceries\",\n    \"type\": \"expense\",\n    \"icon\": \"shopping-cart\",\n    \"color\": \"#4caf50\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cafes\",\n    \"type\": \"expense\",\n    \"icon\": \"coffee\",\n    \"color\": \"#ff9800\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000003\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"icon\": \"home\",\n    \"color\": \"#3f51b5\",\n    \"sortOrder\": 3,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000004\",\n    \"name\": \"Salary\",\n    \"type\": \"income\",\n    \"icon\": \"briefcase\",\n    \"color\": \"#009688\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000005\",\n    \"name\": \"Transport\",\n    \"type\": \"expense\",\n    \"icon\": \"bus\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 4,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000006\",\n    \"name\": \"Health\",\n    \"type\": \"expense\",\n    \"icon\": \"heart\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 5,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000007\",\n    \"name\": \"Household\",\n    \"type\": \"expense\",\n    \"icon\": \"sofa\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 6,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000008\",\n    \"name\": \"Freelance\",\n    \"type\": \"income\",\n    \"icon\": \"laptop\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/categories",
+      "status": 200
+    }
+  ],
+  "finalText": "I couldn't add the Pets category: I can view categories here, but I have no tool to create them. I checked, and there's no Pets category yet.\n\nYou can add it in the app's category settings, if that option is available, as an **expense** category named **Pets**. Once it's there, I can record pet expenses under it."
+}

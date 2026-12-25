@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-subscriptions",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:04:54.184Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 1163,
+    "cacheRead": 7720,
+    "output": 366
+  },
+  "requestSha256": "d2cb5dcddc2de297a7282f607d0e018125b925722dd2e1fbbeb4e8a1c93450ba",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 4612,
+  "calls": [
+    {
+      "tool": "recurring_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000001\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"1350.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000003\",\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 1,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-02-01\"\n  },\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000002\",\n    \"name\": \"Phone\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"35.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": null,\n    \"startDate\": \"2025-10-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 20,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-01-20\"\n  },\n  {\n    \"id\": \"40000000-0000-4000-8000-000000000003\",\n    \"name\": \"Gym\",\n    \"type\": \"expense\",\n    \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n    \"toAccountId\": null,\n    \"amount\": \"60.00\",\n    \"currency\": \"GEL\",\n    \"categoryId\": \"20000000-0000-4000-8000-000000000006\",\n    \"startDate\": \"2025-10-01\",\n    \"endDate\": null,\n    \"frequency\": \"monthly\",\n    \"dayOfMonth\": 5,\n    \"dayOfWeek\": null,\n    \"description\": null,\n    \"isActive\": true,\n    \"createdById\": \"demo-user-1\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"updatedAt\": null,\n    \"nextOccurrence\": \"2026-02-05\"\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/recurring",
+      "status": 200
+    }
+  ],
+  "finalText": "You have three active monthly recurring payments, totalling **1,445 GEL**:\n\n| Bill | Amount | Day of month | Next date |\n|---|---|---|---|\n| Rent | 1,350 GEL | 1st | Feb 1 |\n| Gym | 60 GEL | 5th | Feb 5 |\n| Phone | 35 GEL | 20th | Jan 20 |\n\nAll three come from the same account and have no end date. This is the full list of recurring payments set up in the app. A bill your bank pays automatically but that isn't set up here wouldn't appear."
+}

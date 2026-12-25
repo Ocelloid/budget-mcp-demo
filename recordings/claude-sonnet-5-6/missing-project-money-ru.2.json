@@ -1,0 +1,49 @@
+{
+  "caseId": "missing-project-money-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:03:34.490Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 1360,
+    "cacheRead": 7982,
+    "output": 293
+  },
+  "requestSha256": "cd7d8cb37b058a8a301b35a5dababd3c1a24ed0f8d26dd0303d44d47532f09d6",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 3337,
+  "calls": [
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    },
+    {
+      "tool": "transactions_list",
+      "args": {
+        "type": "income",
+        "limit": 10
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"id\": \"50000000-0000-4000-8000-000000000002\",\n      \"fromAccountId\": null,\n      \"toAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": \"20000000-0000-4000-8000-000000000004\",\n      \"description\": \"Monthly salary\",\n      \"status\": \"actual\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"type\": \"income\",\n      \"amount\": \"4000.00\",\n      \"currency\": \"GEL\",\n      \"date\": \"2026-01-01\",\n      \"categoryName\": \"Salary\",\n      \"categoryIcon\": \"briefcase\",\n      \"categoryColor\": \"#009688\",\n      \"fromAccountName\": null,\n      \"fromAccountCurrency\": null,\n      \"toAccountName\": \"Everyday card\",\n      \"toAccountCurrency\": \"GEL\"\n    }\n  ],\n  \"nextCursor\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/transactions?limit=10&type=income",
+      "status": 200
+    }
+  ],
+  "finalText": "Внесу. Напишите, пожалуйста:\n\n1. **Сумму и валюту.**\n2. **Куда пришли деньги:** Everyday card (GEL), Cash (USD), Travel card (EUR), Credit card (EUR) или другой счёт.\n3. **Когда:** сегодня, 15.01, или в другой день?\n\nМожно одной строкой, например: «800 USD наличными, сегодня»."
+}

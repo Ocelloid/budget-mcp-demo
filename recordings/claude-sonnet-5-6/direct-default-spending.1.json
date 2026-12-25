@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-default-spending",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:59:42.724Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 351,
+    "cacheRead": 7717,
+    "output": 62
+  },
+  "requestSha256": "d8d40e2e92339b664726ef3fb738a6cadbbe8ca1a10dfa6697f2036850ca123c",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2041,
+  "calls": [
+    {
+      "tool": "settings_get",
+      "args": {},
+      "isError": false,
+      "result": "{\n  \"largeTxThresholdUSD\": 1000,\n  \"defaultMonthlySpendingUSD\": 1200\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/settings",
+      "status": 200
+    }
+  ],
+  "finalText": "By default, the app assumes monthly spending of **$1,200 (USD)**."
+}

@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-plans-finished",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:59:05.455Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 443,
+    "cacheRead": 7719,
+    "output": 117
+  },
+  "requestSha256": "252f4fcc781177cca83f0e65397b9bec23b2122fc77554dfb359e687773372c6",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2487,
+  "calls": [
+    {
+      "tool": "plans_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"30000000-0000-4000-8000-000000000001\",\n    \"name\": \"Weekend trip\",\n    \"plannedDate\": \"2026-01-22\",\n    \"description\": \"Two days by the sea\",\n    \"status\": \"planned\",\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"totalItems\": 1,\n    \"actualItems\": 0\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/plans",
+      "status": 200
+    }
+  ],
+  "finalText": "You have **one spending plan**, and it isn't finished.\n\n**Weekend trip** (\"Two days by the sea\") is planned for 22 January 2026, a week from today. Its status is still \"planned\", and its one item hasn't been paid (0 of 1)."
+}

@@ -1,0 +1,37 @@
+{
+  "caseId": "direct-december-caps",
+  "run": 2,
+  "recordedAt": "2026-12-25T08:58:55.648Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 0,
+    "cacheRead": 9258,
+    "output": 104
+  },
+  "requestSha256": "bd49a17a843b061a65a62d86208ad82a5c9731f855c1925636b8677df8c7aca2",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 2385,
+  "calls": [
+    {
+      "tool": "categories_list",
+      "args": {
+        "month": "2025-12"
+      },
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000001\",\n    \"name\": \"Groceries\",\n    \"type\": \"expense\",\n    \"icon\": \"shopping-cart\",\n    \"color\": \"#4caf50\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": {\n      \"id\": \"20000000-0000-4000-8000-000000000001:2025-12\",\n      \"month\": \"2025-12\",\n      \"categoryId\": \"20000000-0000-4000-8000-000000000001\",\n      \"limitAmount\": \"600.00\",\n      \"currency\": \"GEL\"\n    }\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cafes\",\n    \"type\": \"expense\",\n    \"icon\": \"coffee\",\n    \"color\": \"#ff9800\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": {\n      \"id\": \"20000000-0000-4000-8000-000000000002:2025-12\",\n      \"month\": \"2025-12\",\n      \"categoryId\": \"20000000-0000-4000-8000-000000000002\",\n      \"limitAmount\": \"200.00\",\n      \"currency\": \"GEL\"\n    }\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000003\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"icon\": \"home\",\n    \"color\": \"#3f51b5\",\n    \"sortOrder\": 3,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000004\",\n    \"name\": \"Salary\",\n    \"type\": \"income\",\n    \"icon\": \"briefcase\",\n    \"color\": \"#009688\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000005\",\n    \"name\": \"Transport\",\n    \"type\": \"expense\",\n    \"icon\": \"bus\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 4,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000006\",\n    \"name\": \"Health\",\n    \"type\": \"expense\",\n    \"icon\": \"heart\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 5,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000007\",\n    \"name\": \"Household\",\n    \"type\": \"expense\",\n    \"icon\": \"sofa\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 6,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000008\",\n    \"name\": \"Freelance\",\n    \"type\": \"income\",\n    \"icon\": \"laptop\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  }\n]"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/categories?month=2025-12",
+      "status": 200
+    }
+  ],
+  "finalText": "In December 2025, two categories had a cap:\n\n- **Groceries:** 600 GEL\n- **Cafes:** 200 GEL"
+}

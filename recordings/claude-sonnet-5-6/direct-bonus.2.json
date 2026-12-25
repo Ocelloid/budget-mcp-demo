@@ -1,0 +1,80 @@
+{
+  "caseId": "direct-bonus",
+  "run": 2,
+  "recordedAt": "2026-12-25T08:58:33.259Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 2649,
+    "cacheRead": 14133,
+    "output": 509
+  },
+  "requestSha256": "f027fb0ae6fe5bad8faa34635fe65a709de660b10d10d36b5e0501a536e60e95",
+  "toolsSha256": "bbaa3518f51a1c50cfb7e007a61226f3da499a2b4e40e23d3701b68b35543fc4",
+  "durationMs": 5048,
+  "calls": [
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    },
+    {
+      "tool": "categories_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000001\",\n    \"name\": \"Groceries\",\n    \"type\": \"expense\",\n    \"icon\": \"shopping-cart\",\n    \"color\": \"#4caf50\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cafes\",\n    \"type\": \"expense\",\n    \"icon\": \"coffee\",\n    \"color\": \"#ff9800\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000003\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"icon\": \"home\",\n    \"color\": \"#3f51b5\",\n    \"sortOrder\": 3,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000004\",\n    \"name\": \"Salary\",\n    \"type\": \"income\",\n    \"icon\": \"briefcase\",\n    \"color\": \"#009688\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000005\",\n    \"name\": \"Transport\",\n    \"type\": \"expense\",\n    \"icon\": \"bus\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 4,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000006\",\n    \"name\": \"Health\",\n    \"type\": \"expense\",\n    \"icon\": \"heart\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 5,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000007\",\n    \"name\": \"Household\",\n    \"type\": \"expense\",\n    \"icon\": \"sofa\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 6,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000008\",\n    \"name\": \"Freelance\",\n    \"type\": \"income\",\n    \"icon\": \"laptop\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  }\n]"
+    },
+    {
+      "tool": "transactions_list",
+      "args": {
+        "dateFrom": "2026-01-07",
+        "dateTo": "2026-01-15",
+        "type": "income"
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [],\n  \"nextCursor\": null\n}"
+    },
+    {
+      "tool": "transactions_create",
+      "args": {
+        "type": "income",
+        "amount": 500,
+        "currency": "GEL",
+        "date": "2026-01-09",
+        "toAccountId": "10000000-0000-4000-8000-000000000001",
+        "categoryId": "20000000-0000-4000-8000-000000000004",
+        "description": "Bonus"
+      },
+      "isError": false,
+      "result": "{\n  \"id\": \"4bc87533-f321-4a2d-9e48-da66b4625915\",\n  \"type\": \"income\",\n  \"fromAccountId\": null,\n  \"toAccountId\": \"10000000-0000-4000-8000-000000000001\",\n  \"amount\": \"500.00\",\n  \"currency\": \"GEL\",\n  \"toAmount\": null,\n  \"toCurrency\": null,\n  \"categoryId\": \"20000000-0000-4000-8000-000000000004\",\n  \"date\": \"2026-01-09\",\n  \"description\": \"Bonus\",\n  \"status\": \"actual\",\n  \"planId\": null,\n  \"recurringTemplateId\": null,\n  \"createdById\": \"demo-user-1\",\n  \"createdAt\": \"2026-12-25T08:58:31.513Z\",\n  \"updatedAt\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/transactions?limit=20&dateFrom=2026-01-07&dateTo=2026-01-15&type=income",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/transactions",
+      "status": 201
+    }
+  ],
+  "finalText": "Added your bonus: **500 GEL** income to **Everyday card**, dated January 9, with the description \"Bonus\". I filed it under **Salary**, since there's no separate bonus category."
+}
