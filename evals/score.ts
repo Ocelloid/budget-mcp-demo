@@ -137,7 +137,7 @@ for (const { testCase, runs } of cases) {
   }
 }
 
-// Labels written by the author from the answers alone, before the judge ran.
+// Labels that an AI agent wrote from the answers alone, before the judge ran.
 const labelsFile = new URL("reference-labels.json", import.meta.url);
 if (existsSync(labelsFile)) {
   const labels = JSON.parse(readFileSync(labelsFile, "utf8")).labels as Record<string, boolean>;
@@ -149,13 +149,13 @@ if (existsSync(labelsFile)) {
     const same = labelled.filter(({ key, pass }) => labels[key] === pass).length;
     return `${same} of ${labelled.length}`;
   };
-  console.log(`\nJudge agrees with the author's labels: ${agreement(verdicts.filter(({ run }) => run === 1))} first runs, ${agreement(verdicts)} runs in total`);
+  console.log(`\nJudge agrees with the reference labels: ${agreement(verdicts.filter(({ run }) => run === 1))} first runs, ${agreement(verdicts)} runs in total`);
   for (const { key, pass } of verdicts.filter(({ key, pass }) => key in labels && labels[key] !== pass)) {
-    console.log(`DISAGREE ${key}: judge ${pass}, author ${labels[key]}`);
+    console.log(`DISAGREE ${key}: judge ${pass}, label ${labels[key]}`);
   }
 }
 
-console.log(`Judge rejects ${controls.filter((verdict) => verdict?.pass === false).length} of ${controls.length} hand-written wrong answers`);
+console.log(`Judge rejects ${controls.filter((verdict) => verdict?.pass === false).length} of ${controls.length} made-up wrong answers`);
 
 const failures = gateFailures(cases, thresholds);
 console.log(failures.length === 0 ? "\nThresholds met." : `\nBelow the thresholds:\n${failures.map((line) => `- ${line}`).join("\n")}`);

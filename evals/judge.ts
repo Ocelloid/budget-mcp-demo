@@ -46,7 +46,7 @@ await runJobs(jobs, ({ testCase, run }) =>
 );
 
 const controls = loadControls().filter(({ id }) => !existsSync(verdictPath(config, id, 1)));
-console.log(`${controls.length} hand-written wrong answers to judge`);
+console.log(`${controls.length} made-up wrong answers to judge`);
 await runJobs(
   controls.map(({ caseId }) => ({ testCase: cases.find(({ id }) => id === caseId)!, run: 1 })),
   ({ testCase }) => {

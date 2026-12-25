@@ -1,4 +1,6 @@
 /** Checks the cases themselves, before any model sees them. */
+import { readFileSync } from "node:fs";
+
 import { tools } from "../src/tools.ts";
 import { loadCases, loadConfig, loadThresholds, type EvalCase, type Target } from "./lib/cases.ts";
 import { argumentProblems } from "./lib/grade.ts";
@@ -70,3 +72,19 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log("All cases are valid: IDs are unique, tools exist, expected arguments fit the tool schemas.");
+
+// A second labeller got only the requests, the data and the tools of the held-out cases.
+const labels = readFileSync(new URL("second-labels.jsonl", import.meta.url), "utf8")
+  .split("\n")
+  .filter(Boolean)
+  .map((line) => JSON.parse(line) as { id: string; behavior: string; calls: { tool: string }[] })
+  .map((label) => ({ ...label, expect: cases.find((testCase) => testCase.id === label.id)!.expect }));
+const withTool = labels.filter(({ expect }) => expect.tool !== null);
+const accepted = withTool.filter(({ calls, expect }) =>
+  calls.some((call) => [expect, ...expect.alternatives].some((target) => target.tool === call.tool)),
+);
+const expected = withTool.filter(({ calls, expect }) => calls.some((call) => call.tool === expect.tool));
+console.log(
+  `Second labeller: the same behavior in ${labels.filter((label) => label.behavior === label.expect.behavior).length} of ${labels.length} held-out cases, ` +
+    `a tool the case accepts in ${accepted.length} of ${withTool.length}, the expected one in ${expected.length}.`,
+);
