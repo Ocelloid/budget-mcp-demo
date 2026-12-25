@@ -1,0 +1,35 @@
+{
+  "caseId": "direct-big-purchase",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:33:59.690Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 6,
+    "cacheWrite": 353,
+    "cacheRead": 11491,
+    "output": 74
+  },
+  "requestSha256": "3fec66f5319fa0da38101b296ca1b15773e6b1bf10ecbf4c0a4901a71af38326",
+  "toolsSha256": "6f365cb0b4e6bb8310fa63842efa710fc935113b153d0326cecbd49c6e8c8977",
+  "durationMs": 2107,
+  "calls": [
+    {
+      "tool": "settings_get",
+      "args": {},
+      "isError": false,
+      "result": "{\n  \"largeTxThresholdUSD\": 1000,\n  \"defaultMonthlySpendingUSD\": 1200\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/settings",
+      "status": 200
+    }
+  ],
+  "finalText": "A purchase counts as big from **$1,000 (USD)**. That's the large transaction threshold in the app's settings."
+}

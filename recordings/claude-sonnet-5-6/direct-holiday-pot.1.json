@@ -1,0 +1,64 @@
+{
+  "caseId": "direct-holiday-pot",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:34:17.378Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 1685,
+    "cacheRead": 18426,
+    "output": 376
+  },
+  "requestSha256": "ce4e23e9a1fd14d6b74d6c93b15d0e0e17755cc661f367f3f74921def27eeade",
+  "toolsSha256": "6f365cb0b4e6bb8310fa63842efa710fc935113b153d0326cecbd49c6e8c8977",
+  "durationMs": 4795,
+  "calls": [
+    {
+      "tool": "users_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"demo-user-1\",\n    \"name\": \"Demo User\",\n    \"email\": \"user@example.com\"\n  },\n  {\n    \"id\": \"demo-user-2\",\n    \"name\": \"Second User\",\n    \"email\": \"second@example.com\"\n  }\n]"
+    },
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    },
+    {
+      "tool": "accounts_create",
+      "args": {
+        "name": "Holiday pot",
+        "type": "card",
+        "currency": "EUR",
+        "ownerId": "demo-user-2",
+        "bank": "Example Bank",
+        "initialBalance": 0
+      },
+      "isError": false,
+      "result": "{\n  \"id\": \"6097a938-3649-42e9-ba62-a4a6fa79d966\",\n  \"name\": \"Holiday pot\",\n  \"type\": \"card\",\n  \"currency\": \"EUR\",\n  \"bank\": \"Example Bank\",\n  \"ownerId\": \"demo-user-2\",\n  \"description\": null,\n  \"initialBalance\": \"0.00\",\n  \"isCredit\": false,\n  \"creditLimit\": null,\n  \"createdAt\": \"2026-12-25T08:34:15.107Z\",\n  \"updatedAt\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/accounts",
+      "status": 201
+    }
+  ],
+  "finalText": "I added **Holiday pot**, a EUR card at Example Bank owned by Second User, with a balance of 0. I set it up as a regular (non-credit) card. If it's a credit card, tell me the credit limit."
+}

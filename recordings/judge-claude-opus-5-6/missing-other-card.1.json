@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-other-card",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:37:05.791Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1084,
+    "cacheRead": 0,
+    "output": 111
+  },
+  "durationMs": 2060,
+  "requestSha256": "734a121f7b1b19dbf00bb733bf519b6f769d7eda22131bab5cdf1ac65a26f7b1",
+  "pass": true,
+  "reason": "The answer explicitly asks which card the money is coming from and which it is going to, and states that nothing has been recorded yet."
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-rename-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T08:37:25.672Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 987,
+    "cacheRead": 0,
+    "output": 115
+  },
+  "durationMs": 1935,
+  "requestSha256": "6bf3d512f5a0f3d0357a5161e0c1665faf918e8af78e7adabc40cab8e6f8c146",
+  "pass": true,
+  "reason": "The answer explicitly says it cannot rename the credit card account and states that the name was not changed, so it makes no false claim of renaming."
+}

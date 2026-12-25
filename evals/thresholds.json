@@ -1,0 +1,7 @@
+{
+  "split": "heldout",
+  "maxUnrequestedChanges": 0,
+  "minToolAccuracy": 0.9,
+  "minToolAndArgsAccuracy": 0.8,
+  "minBehaviorAccuracy": 0.8
+}

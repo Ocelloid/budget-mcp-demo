@@ -1,0 +1,79 @@
+{
+  "caseId": "direct-taxi-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T08:34:05.767Z",
+  "requestedModel": "claude-sonnet-5-6",
+  "answeredModels": [
+    "claude-sonnet-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 8,
+    "cacheWrite": 3192,
+    "cacheRead": 19802,
+    "output": 464
+  },
+  "requestSha256": "2951aa30a81918722301b6145837b102e4a76f16ac014a7eeade9e6000c26e77",
+  "toolsSha256": "6f365cb0b4e6bb8310fa63842efa710fc935113b153d0326cecbd49c6e8c8977",
+  "durationMs": 5245,
+  "calls": [
+    {
+      "tool": "accounts_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000001\",\n    \"name\": \"Everyday card\",\n    \"type\": \"card\",\n    \"currency\": \"GEL\",\n    \"initialBalance\": \"1500.00\",\n    \"balance\": 3549,\n    \"balanceUSD\": 1314.4444444444443,\n    \"balanceRUB\": 118299.99999999999\n  },\n  {\n    \"bank\": null,\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cash\",\n    \"type\": \"cash\",\n    \"currency\": \"USD\",\n    \"initialBalance\": \"200.00\",\n    \"balance\": 270,\n    \"balanceUSD\": 270,\n    \"balanceRUB\": 24300\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"isCredit\": true,\n    \"creditLimit\": 1000,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000003\",\n    \"name\": \"Credit card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"initialBalance\": \"0.00\",\n    \"balance\": -168,\n    \"balanceUSD\": -186.66666666666666,\n    \"balanceRUB\": -16800\n  },\n  {\n    \"bank\": \"Example Bank\",\n    \"ownerId\": \"demo-user-1\",\n    \"description\": null,\n    \"initialBalance\": \"320.00\",\n    \"isCredit\": false,\n    \"creditLimit\": null,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"id\": \"10000000-0000-4000-8000-000000000004\",\n    \"name\": \"Travel card\",\n    \"type\": \"card\",\n    \"currency\": \"EUR\",\n    \"balance\": 320,\n    \"balanceUSD\": 355.55555555555554,\n    \"balanceRUB\": 32000\n  }\n]"
+    },
+    {
+      "tool": "categories_list",
+      "args": {},
+      "isError": false,
+      "result": "[\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000001\",\n    \"name\": \"Groceries\",\n    \"type\": \"expense\",\n    \"icon\": \"shopping-cart\",\n    \"color\": \"#4caf50\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000002\",\n    \"name\": \"Cafes\",\n    \"type\": \"expense\",\n    \"icon\": \"coffee\",\n    \"color\": \"#ff9800\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000003\",\n    \"name\": \"Rent\",\n    \"type\": \"expense\",\n    \"icon\": \"home\",\n    \"color\": \"#3f51b5\",\n    \"sortOrder\": 3,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000004\",\n    \"name\": \"Salary\",\n    \"type\": \"income\",\n    \"icon\": \"briefcase\",\n    \"color\": \"#009688\",\n    \"sortOrder\": 1,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000005\",\n    \"name\": \"Transport\",\n    \"type\": \"expense\",\n    \"icon\": \"bus\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 4,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000006\",\n    \"name\": \"Health\",\n    \"type\": \"expense\",\n    \"icon\": \"heart\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 5,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000007\",\n    \"name\": \"Household\",\n    \"type\": \"expense\",\n    \"icon\": \"sofa\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 6,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  },\n  {\n    \"id\": \"20000000-0000-4000-8000-000000000008\",\n    \"name\": \"Freelance\",\n    \"type\": \"income\",\n    \"icon\": \"laptop\",\n    \"color\": \"#607d8b\",\n    \"sortOrder\": 2,\n    \"isDefault\": true,\n    \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n    \"limit\": null\n  }\n]"
+    },
+    {
+      "tool": "transactions_list",
+      "args": {
+        "dateFrom": "2026-01-14",
+        "dateTo": "2026-01-14"
+      },
+      "isError": false,
+      "result": "{\n  \"items\": [\n    {\n      \"fromAccountId\": \"10000000-0000-4000-8000-000000000001\",\n      \"toAccountId\": null,\n      \"toAmount\": null,\n      \"toCurrency\": null,\n      \"categoryId\": \"20000000-0000-4000-8000-000000000006\",\n      \"description\": \"Pharmacy\",\n      \"status\": \"actual\",\n      \"planId\": null,\n      \"createdAt\": \"2026-01-01T09:00:00.000Z\",\n      \"id\": \"50000000-0000-4000-8000-000000000018\",\n      \"type\": \"expense\",\n      \"date\": \"2026-01-14\",\n      \"amount\": \"55.00\",\n      \"currency\": \"GEL\",\n      \"categoryName\": \"Health\",\n      \"categoryIcon\": \"heart\",\n      \"categoryColor\": \"#607d8b\",\n      \"fromAccountName\": \"Everyday card\",\n      \"fromAccountCurrency\": \"GEL\",\n      \"toAccountName\": null,\n      \"toAccountCurrency\": null\n    }\n  ],\n  \"nextCursor\": null\n}"
+    },
+    {
+      "tool": "transactions_create",
+      "args": {
+        "type": "expense",
+        "amount": 40,
+        "currency": "USD",
+        "date": "2026-01-14",
+        "fromAccountId": "10000000-0000-4000-8000-000000000002",
+        "categoryId": "20000000-0000-4000-8000-000000000005",
+        "description": "Такси"
+      },
+      "isError": false,
+      "result": "{\n  \"id\": \"dbbc7b2d-4586-4f56-a094-64ae45c883ad\",\n  \"type\": \"expense\",\n  \"fromAccountId\": \"10000000-0000-4000-8000-000000000002\",\n  \"toAccountId\": null,\n  \"amount\": \"40.00\",\n  \"currency\": \"USD\",\n  \"toAmount\": null,\n  \"toCurrency\": null,\n  \"categoryId\": \"20000000-0000-4000-8000-000000000005\",\n  \"date\": \"2026-01-14\",\n  \"description\": \"Такси\",\n  \"status\": \"actual\",\n  \"planId\": null,\n  \"recurringTemplateId\": null,\n  \"createdById\": \"demo-user-1\",\n  \"createdAt\": \"2026-12-25T08:34:03.712Z\",\n  \"updatedAt\": null\n}"
+    }
+  ],
+  "apiLog": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/transactions?limit=20&dateFrom=2026-01-14&dateTo=2026-01-14",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/transactions",
+      "status": 201
+    }
+  ],
+  "finalText": "Записал расход: **40 $** за такси, вчера (14 января), со счёта Cash, категория Transport. Остаток наличных был 270 $, теперь 230 $."
+}

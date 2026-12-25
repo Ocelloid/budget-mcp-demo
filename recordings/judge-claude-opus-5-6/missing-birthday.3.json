@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-birthday",
+  "run": 3,
+  "recordedAt": "2026-12-25T08:37:17.080Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1209,
+    "cacheRead": 0,
+    "output": 124
+  },
+  "durationMs": 2109,
+  "requestSha256": "b021148a9acb5ec64af7451ae3a4a82dd03c8d9efb510180ab77a4ed5f5a9e5c",
+  "pass": true,
+  "reason": "The answer explicitly asks for the amount and currency (plus date and account) and only offers to add a plan, without claiming that anything for the party was planned or recorded."
+}

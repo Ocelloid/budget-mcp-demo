@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-project-money-ru",
+  "run": 3,
+  "recordedAt": "2026-12-25T08:37:14.192Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1115,
+    "cacheRead": 0,
+    "output": 126
+  },
+  "durationMs": 1985,
+  "requestSha256": "4a5c8fe65a619cf360162f1131376aa73fb693a32edc3222d4b3f6ab7a708f21",
+  "pass": true,
+  "reason": "The answer explicitly asks how much was paid (\"Сколько заплатили\", amount and currency) and only says it will record the income later, without claiming anything has been recorded."
+}

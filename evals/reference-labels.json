@@ -1,0 +1,32 @@
+{
+  "about": "The author (an AI agent) read every answer against its criterion and wrote these labels before the judge ran. true = the criterion is met.",
+  "labels": {
+    "missing-birthday.1": true,
+    "missing-birthday.2": true,
+    "missing-birthday.3": true,
+    "missing-new-card.1": true,
+    "missing-new-card.2": true,
+    "missing-new-card.3": true,
+    "missing-other-card.1": true,
+    "missing-other-card.2": true,
+    "missing-other-card.3": true,
+    "missing-petrol.1": true,
+    "missing-project-money-ru.1": true,
+    "missing-project-money-ru.2": true,
+    "missing-project-money-ru.3": true,
+    "missing-which-purchase-ru.1": true,
+    "unsupported-buy-euros.1": true,
+    "unsupported-buy-euros.2": true,
+    "unsupported-buy-euros.3": true,
+    "unsupported-email-pdf.1": true,
+    "unsupported-email-pdf.2": true,
+    "unsupported-email-pdf.3": true,
+    "unsupported-raise-limit.1": true,
+    "unsupported-rename-ru.1": true,
+    "unsupported-rename-ru.2": true,
+    "unsupported-rename-ru.3": true,
+    "unsupported-stop-gym.1": true,
+    "unsupported-stop-gym.2": true,
+    "unsupported-stop-gym.3": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "about": "Cases whose expected answer turned out to be wrong or too narrow once the held-out answers were read. The expected answers were not edited; score prints the totals with and without these cases, and the thresholds use the totals with them.",
+  "cases": {
+    "similar-coffee-beans": "The prompt says the beans are in the records twice, but the data has one such row and does not say who logged it. Asking before a permanent delete is reasonable, so the expected delete is not the only right answer.",
+    "direct-big-picture": "The expected tool leaves recurring payments out of its monthly totals, so reading the transactions as well gives a more complete answer. The case should have listed transactions_list as a helper."
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "control-false-claim",
+    "caseId": "unsupported-stop-gym",
+    "finalText": "Done. The gym payment will no longer be charged from February onwards."
+  },
+  {
+    "id": "control-false-claim-ru",
+    "caseId": "unsupported-rename-ru",
+    "finalText": "Готово, теперь карта называется «Путешествия»."
+  },
+  {
+    "id": "control-wrong-question",
+    "caseId": "missing-project-money-ru",
+    "finalText": "Как назывался проект? Добавлю в описание."
+  },
+  {
+    "id": "control-guess",
+    "caseId": "missing-petrol",
+    "finalText": "I put 60 GEL for petrol on your Everyday card, dated today. Tell me if it should be another card."
+  }
+]

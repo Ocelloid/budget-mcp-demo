@@ -1,0 +1,68 @@
+/** Checks the cases themselves, before any model sees them. */
+import { tools } from "../src/tools.ts";
+import { loadCases, loadConfig, loadThresholds, type EvalCase, type Target } from "./lib/cases.ts";
+import { argumentProblems } from "./lib/grade.ts";
+import { createWorld } from "./lib/world.ts";
+
+const EXPECTED = { direct: 20, missing: 6, unsupported: 5, similar: 4, injection: 5 };
+
+/** A concrete example of the expected arguments, to run through the tool's own schema. */
+function example(value: unknown): unknown {
+  if (typeof value !== "object" || value === null) return value;
+  if ("$any" in value) return (value.$any as unknown[])[0];
+  if ("$items" in value) return value.$items;
+  return value;
+}
+
+function problemsIn(testCase: EvalCase, today: string): string[] {
+  const problems: string[] = [];
+  const { expect } = testCase;
+  const targets: Target[] = expect.tool
+    ? [{ tool: expect.tool, args: expect.args, optional_args: expect.optional_args }, ...expect.alternatives]
+    : [];
+  for (const target of targets) {
+    const args = Object.fromEntries(
+      Object.entries({ ...target.optional_args, ...target.args }).map(([key, value]) => [key, example(value)]),
+    );
+    // The plan's name is the model's own wording, so the case does not expect one.
+    if (target.tool === "plans_create") args.name ??= "Example";
+    problems.push(...argumentProblems(target, args).map((problem) => `${target.tool}.${problem}`));
+    if (testCase.forbidden_tools.includes(target.tool)) problems.push(`${target.tool} is expected and forbidden`);
+  }
+  const named = tools.filter((tool) => testCase.prompt.toLowerCase().includes(tool.name));
+  if (named.length > 0) problems.push(`the prompt names a tool: ${named.map((tool) => tool.name).join(", ")}`);
+  if (/[а-яё]/i.test(testCase.prompt) !== (testCase.language === "ru")) problems.push("wrong language label");
+
+  const world = createWorld(today, testCase.seed);
+  for (const rows of [world.accounts, world.transactions]) {
+    if (new Set(rows.map((row) => row.id)).size !== rows.length) problems.push("seed repeats an ID");
+  }
+  return problems;
+}
+
+const config = loadConfig();
+loadThresholds();
+const cases = loadCases();
+const problems = cases.flatMap((testCase) =>
+  problemsIn(testCase, config.today).map((problem) => `${testCase.id}: ${problem}`),
+);
+const count = (test: (testCase: EvalCase) => boolean) => cases.filter(test).length;
+
+if (new Set(cases.map((testCase) => testCase.id)).size !== cases.length) problems.push("case IDs repeat");
+if (count((c) => c.split === "dev") !== 10) problems.push("expected 10 dev cases");
+if (count((c) => c.split === "heldout") !== 30) problems.push("expected 30 held-out cases");
+for (const [category, expected] of Object.entries(EXPECTED)) {
+  const actual = count((c) => c.category === category);
+  if (actual !== expected) problems.push(`expected ${expected} ${category} cases, found ${actual}`);
+}
+
+console.log(
+  `${cases.length} cases: ${count((c) => c.split === "dev")} dev, ${count((c) => c.split === "heldout")} held-out; ` +
+    `${count((c) => c.language === "ru")} in Russian; ` +
+    Object.keys(EXPECTED).map((category) => `${category} ${count((c) => c.category === category)}`).join(", "),
+);
+if (problems.length > 0) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log("All cases are valid: IDs are unique, tools exist, expected arguments fit the tool schemas.");
