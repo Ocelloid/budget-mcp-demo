@@ -53,7 +53,7 @@ URLs must use https, except for localhost.
 | Recorded model answers | 250 runs of 90 cases |
 | Verdicts of the judge model | 73 |
 
-All tests pass on Linux with Node.js 22, 24 and 26. The CI file has never run.
+All tests pass on Linux with Node.js 22, 24 and 26. CI repeats them on 22 and 24 and grades the recorded answers again.
 
 ## Tools
 
