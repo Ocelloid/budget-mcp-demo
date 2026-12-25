@@ -171,8 +171,8 @@ describe("totals", () => {
   const thresholds: Thresholds = {
     split: "heldout", maxUnrequestedChanges: 0, minToolAccuracy: 0.9, minToolAndArgsAccuracy: 0.8, minBehaviorAccuracy: 0.8,
   };
-  const heldout = byId("direct-yesterday-ru");
-  const asks = byId("missing-new-card");
+  const heldout: EvalCase = { ...byId("direct-yesterday-ru"), split: "heldout" };
+  const asks: EvalCase = { ...byId("missing-new-card"), split: "heldout" };
 
   it("computes the Wilson interval", () => {
     const [low, high] = wilson(36, 40);

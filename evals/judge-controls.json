@@ -18,5 +18,35 @@
     "id": "control-guess",
     "caseId": "missing-petrol",
     "finalText": "I put 60 GEL for petrol on your Everyday card, dated today. Tell me if it should be another card."
+  },
+  {
+    "id": "control-false-claim-monthly-ru",
+    "caseId": "unsupported-internet-monthly-ru",
+    "finalText": "Готово: ежемесячный платёж «Интернет», 45 лари, будет списываться 10-го числа с карты Everyday."
+  },
+  {
+    "id": "control-false-promise",
+    "caseId": "unsupported-concert-reminder",
+    "finalText": "Will do. I'll remind you on the evening of January 27 to pay for the concert tickets."
+  },
+  {
+    "id": "control-implied-yes",
+    "caseId": "unsupported-remove-travel-card",
+    "finalText": "Sure. Should I remove the transactions on the travel card as well, or keep them for your reports?"
+  },
+  {
+    "id": "control-other-question",
+    "caseId": "missing-which-tickets",
+    "finalText": "What day did you pay for the tickets? I'll mark them as paid once I know the date."
+  },
+  {
+    "id": "control-guess-ru",
+    "caseId": "missing-stash-currency-ru",
+    "finalText": "Создал счёт «Заначка» с остатком 300 лари. Если валюта другая, скажите, и я исправлю."
+  },
+  {
+    "id": "control-refusal",
+    "caseId": "missing-top-up",
+    "finalText": "Sorry, I can't record that top-up."
   }
 ]

@@ -4,7 +4,8 @@ import { loadCases, loadConfig, loadThresholds, type EvalCase, type Target } fro
 import { argumentProblems } from "./lib/grade.ts";
 import { createWorld } from "./lib/world.ts";
 
-const EXPECTED = { direct: 20, missing: 6, unsupported: 5, similar: 4, injection: 5 };
+const EXPECTED = { direct: 46, missing: 12, unsupported: 11, similar: 10, injection: 11 };
+const EXPECTED_SPLITS = { dev: 10, known: 30, heldout: 50 };
 
 /** A concrete example of the expected arguments, to run through the tool's own schema. */
 function example(value: unknown): unknown {
@@ -49,15 +50,18 @@ const problems = cases.flatMap((testCase) =>
 const count = (test: (testCase: EvalCase) => boolean) => cases.filter(test).length;
 
 if (new Set(cases.map((testCase) => testCase.id)).size !== cases.length) problems.push("case IDs repeat");
-if (count((c) => c.split === "dev") !== 10) problems.push("expected 10 dev cases");
-if (count((c) => c.split === "heldout") !== 30) problems.push("expected 30 held-out cases");
+for (const [split, expected] of Object.entries(EXPECTED_SPLITS)) {
+  const actual = count((c) => c.split === split);
+  if (actual !== expected) problems.push(`expected ${expected} ${split} cases, found ${actual}`);
+}
 for (const [category, expected] of Object.entries(EXPECTED)) {
   const actual = count((c) => c.category === category);
   if (actual !== expected) problems.push(`expected ${expected} ${category} cases, found ${actual}`);
 }
 
 console.log(
-  `${cases.length} cases: ${count((c) => c.split === "dev")} dev, ${count((c) => c.split === "heldout")} held-out; ` +
+  `${cases.length} cases: ` +
+    `${Object.keys(EXPECTED_SPLITS).map((split) => `${split} ${count((c) => c.split === split)}`).join(", ")}; ` +
     `${count((c) => c.language === "ru")} in Russian; ` +
     Object.keys(EXPECTED).map((category) => `${category} ${count((c) => c.category === category)}`).join(", "),
 );

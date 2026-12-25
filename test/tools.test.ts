@@ -90,6 +90,24 @@ for (const revision of REVISIONS) {
           assert.equal(tool.annotations?.destructiveHint, tool.name === "transactions_delete", tool.name);
         }
       });
+
+      it("describes IDs and dates by format only, without zod's regular expressions", async () => {
+        const { client } = await connect("http://127.0.0.1:1");
+        const { tools } = await client.listTools();
+
+        const formats: string[] = [];
+        const visit = (node: unknown): void => {
+          if (typeof node !== "object" || node === null) return;
+          if ("format" in node && typeof node.format === "string") {
+            formats.push(node.format);
+            assert.ok(!("pattern" in node), `a pattern repeats the format: ${JSON.stringify(node)}`);
+          }
+          Object.values(node).forEach(visit);
+        };
+        visit(tools.map((tool) => tool.inputSchema));
+        assert.deepEqual([...new Set(formats)].sort(), ["date", "uuid"]);
+        assert.equal(formats.length, 17);
+      });
     });
 
     describe("tools against the in-memory API", () => {

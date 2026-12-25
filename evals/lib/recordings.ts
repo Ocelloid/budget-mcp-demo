@@ -77,7 +77,7 @@ export interface Job {
   run: number;
 }
 
-/** Shared by record and judge: --split dev|heldout, --case ID, --run N, --limit N. */
+/** Shared by record and judge: --split dev|known|heldout, --case ID, --run N, --limit N. */
 export function selectJobs(
   argv: string[],
   config: Config,

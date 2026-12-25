@@ -110,20 +110,25 @@ function table(split: EvalCase["split"]): string {
 }
 
 console.log(`Model ${config.model}, judge ${config.judgeModel}, ${usage.runs} recorded requests, ${usage.input} input and ${usage.output} output tokens\n`);
-console.log(`${table("heldout")}\n\n${table("dev")}\n`);
+console.log(`${table("heldout")}\n\n${table("known")}\n\n${table("dev")}\n`);
 
-// Expected answers are never edited after the held-out run; doubts about them are listed instead.
+// Expected answers are never edited once a model has seen the case; doubts are listed instead.
 const disputed: Record<string, string> = JSON.parse(
   readFileSync(new URL("disputed-cases.json", import.meta.url), "utf8"),
 ).cases;
-const undisputed = cases.filter(({ testCase }) => testCase.split === "heldout" && !(testCase.id in disputed));
-console.log(`Held-out without the disputed cases (${Object.keys(disputed).join(", ")}), for comparison only:\n
+for (const split of ["heldout", "known"] as const) {
+  const group = cases.filter(({ testCase }) => testCase.split === split);
+  const undisputed = group.filter(({ testCase }) => !(testCase.id in disputed));
+  if (undisputed.length === group.length) continue;
+  const names = group.filter((item) => !undisputed.includes(item)).map(({ testCase }) => testCase.id);
+  console.log(`${split} without the disputed cases (${names.join(", ")}), for comparison only:\n
 | | Passed / cases | Share | 95 % interval | Unstable cases |
 |---|---|---|---|---|
 ${row("Right tool", undisputed, metrics.tool)}
 ${row("Right tool and arguments", undisputed, metrics.toolAndArgs)}
 ${row("All cases", undisputed, metrics.overall)}
 `);
+}
 
 for (const { testCase, runs } of cases) {
   for (const item of runs.filter((run) => !metrics.overall(run))) {

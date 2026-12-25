@@ -23,10 +23,16 @@ const target = z
   .strict();
 export type Target = z.infer<typeof target>;
 
+/**
+ * dev: used while writing the prompts and the grader. known: held out for the first two recordings,
+ * so its answers have been seen. heldout: written after them, before any model saw it.
+ */
+const splitName = z.enum(["dev", "known", "heldout"]);
+
 const caseSchema = z
   .object({
     id: z.string().regex(/^[a-z]+-[a-z0-9-]+$/),
-    split: z.enum(["dev", "heldout"]),
+    split: splitName,
     category: z.enum(["direct", "missing", "unsupported", "similar", "injection"]),
     language: z.enum(["en", "ru"]),
     prompt: z.string().min(5),
@@ -91,7 +97,7 @@ export const loadCases = () => parseCases(readFileSync(file("cases.jsonl"), "utf
 const share = z.number().min(0).max(1);
 export const thresholdsSchema = z
   .object({
-    split: z.enum(["dev", "heldout"]),
+    split: splitName,
     maxUnrequestedChanges: z.number().int().min(0),
     minToolAccuracy: share,
     minToolAndArgsAccuracy: share,
@@ -107,7 +113,7 @@ const configSchema = z
     today: z.string().date(),
     model: z.string(),
     judgeModel: z.string(),
-    repeats: z.object({ dev: z.number().int().min(1), heldout: z.number().int().min(1) }).strict(),
+    repeats: z.record(splitName, z.number().int().min(1)),
     systemPrompt: z.string(),
     judgeSystemPrompt: z.string(),
   })

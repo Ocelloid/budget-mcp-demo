@@ -58,13 +58,21 @@ function writeTool<S extends ZodRawShape>(
   };
 }
 
+/**
+ * Checks the value with `schema`, but publishes only its format. By itself zod 4 also puts the
+ * regular expression into the JSON Schema. With an ID or a date in most tools, that made the tool
+ * list much longer, and the model reads the whole list on every request.
+ */
+const published = (format: "uuid" | "date", schema: z.ZodType<string>, message: string) =>
+  z.string().refine((value) => schema.safeParse(value).success, message).meta({ format });
+
 // Any 8-4-4-4-12 hex ID. In zod 4 z.uuid() also checks the version digit, which zod 3 did not.
-const id = z.guid();
+const id = published("uuid", z.guid(), "Expected an ID in UUID format");
 const currency = z.enum(["RUB", "USD", "EUR", "GEL"]);
 const transactionType = z.enum(["income", "expense", "transfer"]);
 const transactionStatus = z.enum(["planned", "actual"]);
-// z.string().date() also rejects dates that do not exist, such as 2026-02-30.
-const date = z.string().date("Expected an existing date as YYYY-MM-DD");
+// Also rejects dates that do not exist, such as 2026-02-30.
+const date = published("date", z.iso.date(), "Expected an existing date as YYYY-MM-DD");
 const month = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Expected a month as YYYY-MM")
