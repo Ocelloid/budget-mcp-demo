@@ -5,7 +5,7 @@ A sample MCP server for a personal budget, and evals that measure how well a mod
 - **Server:** 18 tools over stdio and Streamable HTTP, in two protocol revisions (2026-07-28 and 2025-11-25) from the same code
 - **Authorization:** over HTTP it is an OAuth 2.1 resource server that validates JWT access tokens and enforces read and write scopes
 - **Evals:** 90 requests in plain language, with recorded answers graded by code and by a second model
-- **Result:** on 50 new held-out cases the tested model picked the right tool in 37 of 38, 97.4 %, against a threshold of 90 % set in advance. On the 30 older cases it is still 19 of 22, 86.4 %
+- **Result:** on 50 new held-out cases the tested model picked the right tool in 37 of 38, 97.4 %, against a threshold of 90 % set in advance. On the 30 older cases, kept to compare versions, it gets 19 of 22, 86.4 %
 
 ## Quick start
 
