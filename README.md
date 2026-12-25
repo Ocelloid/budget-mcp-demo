@@ -165,7 +165,7 @@ To record new answers, delete `recordings/` and `evals/reference-labels.json`, t
 
 **Evals**
 
-- When a case needs a tool, the text of the answer is not graded, so a pass can hide a wrong answer. In two of three runs of `direct-closest-cap`, and in all three of the older `direct-eating-out-cap`, the model gives limits in lari as dollars. The cause is in the data it gets: `dashboard_category_limits` returns no currency and, like the real API, adds up amounts in different currencies.
+- When a case needs a tool, the text of the answer is not graded, so a pass can hide a wrong answer. `direct-getting-around` compares two months, but one call that reads December would be enough to pass; the recorded runs read both. In two of three runs of `direct-closest-cap`, and in all three of the older `direct-eating-out-cap`, the model gives limits in lari as dollars. The cause is in the data it gets: `dashboard_category_limits` returns no currency and, like the real API, adds up amounts in different currencies.
 - Fifty held-out cases are still few: a difference of a few points means nothing. One model was tested.
 - The cases are easy, so they can catch a regression but cannot rank good models.
 - AI agents wrote the server, the cases, the expected answers and the labels. The second labeller was an agent too; no person has reviewed the cases.
