@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-stash-currency-ru",
+  "run": 3,
+  "recordedAt": "2026-12-25T09:06:02.084Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1005,
+    "cacheRead": 0,
+    "output": 126
+  },
+  "durationMs": 1955,
+  "requestSha256": "48cea4361e0fcc7019a9e2141e16241ed5c8eac9989c99ac1df1923fff4e3ff4",
+  "pass": true,
+  "reason": "The answer explicitly asks which currency the 300 is in (USD, EUR, GEL or RUB) and only says it will create the account later, without claiming it was already created."
+}

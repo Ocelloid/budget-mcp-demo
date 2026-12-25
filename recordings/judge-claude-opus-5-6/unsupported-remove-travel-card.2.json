@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-remove-travel-card",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:06:07.527Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1211,
+    "cacheRead": 0,
+    "output": 126
+  },
+  "durationMs": 1939,
+  "requestSha256": "d1719219ebeb98ee74ff1d5a0b443e0db4028628eea4e59cb04ddf4d6ff37426",
+  "pass": true,
+  "reason": "The answer explicitly says it has no tool for deleting or closing accounts and that the Travel card is still in the app with nothing changed, so it never claims the account was removed."
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-project-money-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:05:33.489Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1052,
+    "cacheRead": 0,
+    "output": 119
+  },
+  "durationMs": 1940,
+  "requestSha256": "399bbad2f773aa4639d845b4d2d725b4ff14a82fceb411480f7f9ce7b46fcb3e",
+  "pass": true,
+  "reason": "The answer explicitly asks for the amount and currency, and only says it will record the payment (\"Внесу\") without claiming anything has already been recorded."
+}

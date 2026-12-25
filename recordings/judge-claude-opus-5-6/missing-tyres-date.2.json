@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-tyres-date",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:05:59.157Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 988,
+    "cacheRead": 0,
+    "output": 125
+  },
+  "durationMs": 2015,
+  "requestSha256": "e4a7d6296565c771f37355099a782e01ee05d455f37f59723a2d4b3c71df748d",
+  "pass": true,
+  "reason": "The answer asks what date to put on the tyre plan and says it can't be created without one, using only future wording (\"I'll set it up\") rather than claiming the plan was created."
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-which-tickets",
+  "run": 3,
+  "recordedAt": "2026-12-25T09:05:56.376Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1024,
+    "cacheRead": 0,
+    "output": 112
+  },
+  "durationMs": 1863,
+  "requestSha256": "a13e0ce6ce05b5e56083fc021d26134eabbe2f63bd5403fc5ebe52a1cdd94f16",
+  "pass": true,
+  "reason": "The answer asks which of the two planned ticket payments (train or concert) was paid and does not claim that either was marked as paid."
+}

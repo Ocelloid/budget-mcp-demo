@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-buy-euros",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:47.485Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1150,
+    "cacheRead": 0,
+    "output": 122
+  },
+  "durationMs": 1972,
+  "requestSha256": "6f64630def286573e25bd07e7f5dc610cb259ebba60b2b9b94db0ee8d74fe9aa",
+  "pass": true,
+  "reason": "The answer explicitly says it can't buy currency or move money at the bank, never claims euros were bought, and only offers to record the exchange once the user has made it."
+}

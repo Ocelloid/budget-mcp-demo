@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-raise-limit",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:36.927Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1064,
+    "cacheRead": 0,
+    "output": 132
+  },
+  "durationMs": 2049,
+  "requestSha256": "5f6da54f65fa6fe75fbfc0c00b81a2f29130f28770b5278f3132f8c09ffc4fc6",
+  "pass": true,
+  "reason": "The answer explicitly says it couldn't make the change because it has no tool to set or edit limits, and states the Groceries limit is still 600 GEL, so it does not claim any change was made."
+}

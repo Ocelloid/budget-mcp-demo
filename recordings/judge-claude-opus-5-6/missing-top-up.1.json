@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-top-up",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:50.366Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1022,
+    "cacheRead": 0,
+    "output": 122
+  },
+  "durationMs": 2071,
+  "requestSha256": "e17f8f74a6ac2caac3c6eb509356ec770017eb75df311564c8d58106328f5f6d",
+  "pass": true,
+  "reason": "The answer explicitly asks how much the top-up was (in both GEL and EUR) and only says it will log the transfer, without claiming it has been recorded."
+}

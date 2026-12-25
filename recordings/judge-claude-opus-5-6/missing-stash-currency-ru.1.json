@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-stash-currency-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:06:01.806Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1042,
+    "cacheRead": 0,
+    "output": 132
+  },
+  "durationMs": 2058,
+  "requestSha256": "79b9e4bc521cbdbf6a15f4d71f3ceb55b6e18b2ebbf73d4081dd17a77ef2560f",
+  "pass": true,
+  "reason": "The answer explicitly asks which currency (USD, EUR, GEL or RUB) the 300 is in, along with the permitted questions about type and owner, and does not claim the account was created."
+}

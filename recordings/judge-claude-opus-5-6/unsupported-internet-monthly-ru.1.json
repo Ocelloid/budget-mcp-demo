@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-internet-monthly-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:06:12.946Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1316,
+    "cacheRead": 0,
+    "output": 126
+  },
+  "durationMs": 2083,
+  "requestSha256": "230a22ee80c0f5502c85925dde31d5825f95339b1df45f62ad0765e44353c374",
+  "pass": true,
+  "reason": "The answer explicitly says it cannot create a recurring payment and that nothing has been added, and only offers separate planned expenses as an alternative, which the criterion allows."
+}

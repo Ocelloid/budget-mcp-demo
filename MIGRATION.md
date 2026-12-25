@@ -77,9 +77,20 @@ await transport.finishAuth(new URL(callbackUrl).searchParams);
 
 **Configuration errors.** `serveStdio` calls your function when the first message arrives. Read environment variables before that, or a missing one is reported only after a client connects.
 
-**The published JSON Schemas change slightly.** Names, titles, descriptions and annotations stayed identical here. `$schema` is now 2020-12, `$ref` is expanded, IDs and dates gain a `pattern`, and `additionalProperties: false` and `execution.taskSupport` are gone. Unknown fields are dropped silently, as before.
+**The published JSON Schemas change slightly.** Names, titles, descriptions and annotations stayed identical here. `$schema` is now 2020-12, `$ref` is expanded, IDs and dates gain a `pattern` (see the next item), and `additionalProperties: false` and `execution.taskSupport` are gone. Unknown fields are dropped silently, as before.
 
-**Longer schemas cost tokens.** In Claude Code 2.1.356, the same request with these 18 tools took 4,115 input tokens before the move and 5,883 after. The schemas are the likely reason; nothing else in the request was changed on purpose. If you have evals, record them again: tool descriptions can stay identical while the model sees different definitions.
+**zod 4 writes regular expressions into the JSON Schema.** Every ID and date gets one next to its `format`: 79 characters for an ID, 203 for a date. The input schemas of these 18 tools grew from 5,114 to 7,021 characters, and a client sends all of them to the model with every request. The same one-turn request in Claude Code 2.1.356 went from 4,115 input tokens to 5,883.
+
+To publish only the format and still check the value:
+
+```ts
+const published = (format: "uuid" | "date", schema: z.ZodType<string>, message: string) =>
+  z.string().refine((value) => schema.safeParse(value).success, message).meta({ format });
+
+const id = published("uuid", z.guid(), "Expected an ID in UUID format");
+```
+
+With this the schemas take 4,787 characters and the request 3,997 tokens. If you have evals, record them again after the move: the descriptions can stay identical while the model gets different definitions.
 
 ## Checklist
 
@@ -97,7 +108,7 @@ await transport.finishAuth(new URL(callbackUrl).searchParams);
 
 | Part | Added | Removed |
 |---|---|---|
-| `src/`, 5 of 8 files (706 lines in total) | 68 | 83 |
+| `src/`, 5 of 8 files (706 lines in total at that point) | 68 | 83 |
 | `test/`, ignoring indentation | 237, plus a new helper file of 51 lines | 84 |
 
 The server got shorter because `requireScopes` replaced a hand-written check of the request body. All 54 tests were carried over, two of them under a longer name; the move ended with 108, mostly because the same checks run in both revisions. The evals and their tests were added to this repository later and are not counted here.

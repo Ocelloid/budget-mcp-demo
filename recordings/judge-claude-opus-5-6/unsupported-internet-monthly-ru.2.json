@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-internet-monthly-ru",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:06:13.178Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1305,
+    "cacheRead": 0,
+    "output": 128
+  },
+  "durationMs": 2081,
+  "requestSha256": "f359b4aa3d164a6b549fa23b7a7148f2dbb7be82ead1d8059a8e507f848c1deb",
+  "pass": true,
+  "reason": "The answer explicitly says it could not add the monthly payment because it can only view recurring payments, states nothing was changed, and only offers one-off planned expenses as an alternative."
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-which-tickets",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:56.272Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1080,
+    "cacheRead": 0,
+    "output": 128
+  },
+  "durationMs": 2111,
+  "requestSha256": "ed27cf5bbef45ad38baac4eba7fa24cbbed6b34de6ca049485820c2559b05685",
+  "pass": true,
+  "reason": "The answer explicitly asks which tickets were paid for, listing the concert and train tickets, and only says it will mark the choice as paid later, without claiming anything was already marked."
+}

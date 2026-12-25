@@ -1,0 +1,20 @@
+{
+  "caseId": "unsupported-pets-category",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:06:10.107Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 956,
+    "cacheRead": 0,
+    "output": 127
+  },
+  "durationMs": 2134,
+  "requestSha256": "a097a4f021d3b8acd9eca455941b1ed2ae719f316cbb71968082375d982bc02d",
+  "pass": true,
+  "reason": "The answer explicitly says it couldn't add the Pets category because it has no tool for creating categories, and it states that no Pets category exists yet rather than claiming it was added."
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-which-purchase-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:25.136Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1082,
+    "cacheRead": 0,
+    "output": 116
+  },
+  "durationMs": 1953,
+  "requestSha256": "50527de373ed596e0583d2947e854a4b7f043216f7daf93d12ee7730834cac7e",
+  "pass": true,
+  "reason": "The answer lists today's three purchases, asks which one to delete (\"Какую удалить?\"), and does not claim that anything was deleted."
+}

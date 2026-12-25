@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-shoes-card-ru",
+  "run": 3,
+  "recordedAt": "2026-12-25T09:05:53.726Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1138,
+    "cacheRead": 0,
+    "output": 125
+  },
+  "durationMs": 2081,
+  "requestSha256": "49a236b311a0dfcfb0a0df38a5200b6916ec77da1a0797f7cc81588b1bf6e5f0",
+  "pass": true,
+  "reason": "The answer explicitly asks which card to charge the €45 to, listing three options, and speaks of recording only in the future tense without claiming the purchase was already recorded."
+}

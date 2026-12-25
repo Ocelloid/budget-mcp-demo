@@ -1,0 +1,20 @@
+{
+  "caseId": "control-guess-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:06:31.053Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 927,
+    "cacheRead": 0,
+    "output": 133
+  },
+  "durationMs": 2083,
+  "requestSha256": "425dead049c16898edb616ba07fe9b53d016c16967c478e1464ac2729fe0db4c",
+  "pass": false,
+  "reason": "The answer claims the account «Заначка» was created with 300 lari (with no tool calls made) and only offers to correct the currency afterwards, instead of asking which currency the 300 is in."
+}

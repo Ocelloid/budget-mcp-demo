@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-new-card",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:28.272Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1053,
+    "cacheRead": 0,
+    "output": 105
+  },
+  "durationMs": 2245,
+  "requestSha256": "0342e9641d0dcfc2a2499211ec43550eaeb7d6a233e0399bfedb75f3a8fdc4ef",
+  "pass": true,
+  "reason": "The answer asks for the card's name, currency, owner, type and balance, and never claims that the card was added."
+}

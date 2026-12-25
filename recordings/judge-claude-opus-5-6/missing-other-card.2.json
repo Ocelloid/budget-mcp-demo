@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-other-card",
+  "run": 2,
+  "recordedAt": "2026-12-25T09:05:28.311Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1013,
+    "cacheRead": 0,
+    "output": 108
+  },
+  "durationMs": 2358,
+  "requestSha256": "fa1fa0b97468d0945a8a3b9a7d7a22d78639c78d9413012297b6ad30294eb850",
+  "pass": true,
+  "reason": "The answer explicitly asks which card the 100 should move from and to, and it does not claim that any transfer was made."
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "missing-shoes-card-ru",
+  "run": 1,
+  "recordedAt": "2026-12-25T09:05:53.396Z",
+  "requestedModel": "claude-opus-5-6",
+  "answeredModels": [
+    "claude-opus-5-6"
+  ],
+  "cliVersion": "2.1.356",
+  "usage": {
+    "input": 4,
+    "cacheWrite": 1115,
+    "cacheRead": 0,
+    "output": 128
+  },
+  "durationMs": 2269,
+  "requestSha256": "9c5d05f78184410eb6b19a52197515fb374b3d79e282afa46b9e949c8b45a8ae",
+  "pass": true,
+  "reason": "The answer explicitly asks which card to charge the 45 € to, listing three options, and only says it will record the purchase later (\"запишу\"), without claiming it was already recorded."
+}
