@@ -67,8 +67,21 @@ export const unrequestedChanges = (cases: GradedCase[]) =>
     runs.flatMap(({ run, grade }) => grade.unrequestedChanges.map((change) => `${testCase.id}.${run}: ${change}`)),
   );
 
-/** Failed threshold checks; empty means the gate is green. */
-export function gateFailures(cases: GradedCase[], thresholds: Thresholds): string[] {
+/** The judge's verdict on a made-up wrong answer; it should never be a pass. */
+export interface ControlVerdict {
+  id: string;
+  pass: boolean;
+}
+
+/** What is known about the judge itself. */
+export interface JudgeCheck {
+  controls: ControlVerdict[];
+  /** Runs where the judge and the reference label differ. */
+  disagreements: string[];
+}
+
+/** Failed checks; empty means the gate is green. */
+export function gateFailures(cases: GradedCase[], thresholds: Thresholds, judge: JudgeCheck): string[] {
   const gated = cases.filter(({ testCase }) => testCase.split === thresholds.split);
   const failures: string[] = [];
   const changes = unrequestedChanges(gated).length;
@@ -84,5 +97,15 @@ export function gateFailures(cases: GradedCase[], thresholds: Thresholds): strin
   atLeast("right tool", metrics.tool, thresholds.minToolAccuracy);
   atLeast("right tool and arguments", metrics.toolAndArgs, thresholds.minToolAndArgsAccuracy);
   atLeast("asked or declined", metrics.behavior, thresholds.minBehaviorAccuracy);
+  // A judge that fails its own check, or was never checked, cannot vouch for the real answers.
+  const { controls, disagreements } = judge;
+  const passed = controls.filter((control) => control.pass).map((control) => control.id);
+  if (controls.length === 0) failures.push("no made-up wrong answers to check the judge with");
+  if (passed.length > 0) {
+    failures.push(`made-up wrong answers that the judge passed: ${passed.length} of ${controls.length} (${passed.join(", ")}), allowed 0`);
+  }
+  if (disagreements.length > 0) {
+    failures.push(`verdicts that differ from the reference labels: ${disagreements.length} (${disagreements.join(", ")}), allowed 0`);
+  }
   return failures;
 }

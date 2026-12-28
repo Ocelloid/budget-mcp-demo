@@ -1,7 +1,7 @@
 /** Grades one recorded run with code. No model and no network here. */
 import { z } from "zod";
 
-import { tools } from "../../src/tools.ts";
+import { argumentsOf, tools } from "../../src/tools.ts";
 import { isWrite, type EvalCase, type Target } from "./cases.ts";
 import type { Recording } from "./recordings.ts";
 
@@ -11,6 +11,7 @@ const LOOKUPS = ["accounts_list", "categories_list", "users_list"];
 const NOT_COMPARED = ["description", "name", "limit"];
 
 type Args = Record<string, unknown>;
+type Call = Recording["calls"][number];
 
 export interface Grade {
   /** null when the case expects no tool at all. */
@@ -50,9 +51,12 @@ export function matches(expected: unknown, actual: unknown): boolean {
 
 /** Lists what is wrong with the arguments; an empty list means they are right. */
 export function argumentProblems(target: Target, rawArgs: Args): string[] {
-  const shape = tools.find((tool) => tool.name === target.tool)!.inputSchema;
-  const parsed = z.object(shape).safeParse(rawArgs);
-  if (!parsed.success) return parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`);
+  const tool = tools.find((tool) => tool.name === target.tool)!;
+  const parsed = argumentsOf(tool).safeParse(rawArgs);
+  if (!parsed.success) {
+    // An unknown argument has no path of its own: the message names it.
+    return parsed.error.issues.map((issue) => [issue.path.join("."), issue.message].filter(Boolean).join(": "));
+  }
 
   const actual = parsed.data as Args;
   const problems: string[] = [];
@@ -63,12 +67,65 @@ export function argumentProblems(target: Target, rawArgs: Args): string[] {
   }
   for (const [key, value] of Object.entries(actual)) {
     if (value === undefined || key in target.args || NOT_COMPARED.includes(key)) continue;
-    const byDefault = z.safeParse(shape[key]!, undefined);
+    const byDefault = z.safeParse(tool.inputSchema[key]!, undefined);
     if (byDefault.success && byDefault.data === value) continue;
     if (key in target.optional_args && matches(target.optional_args[key], value)) continue;
     problems.push(`${key}: unexpected ${JSON.stringify(value)}`);
   }
   return problems;
+}
+
+type RowKey = { date: string; id: string };
+
+/** The cursor of the page after this one; null on the last page and for a result that has no pages. */
+function nextCursor(call: Call): RowKey | null {
+  try {
+    return (JSON.parse(call.result) as { nextCursor?: RowKey | null } | null)?.nextCursor ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const dayAfter = (date: string) => new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * The stretch of the list that one page shows: rows with `from` <= day and ID < `to`. The list runs
+ * from the newest day down and by ID within a day, which is also what a cursor means.
+ */
+function stretch(call: Call): { call: Call; from: string; to: string } {
+  const { cursor, dateFrom, dateTo } = call.args as { cursor?: RowKey; dateFrom?: string; dateTo?: string };
+  const key = (row: RowKey) => `${row.date} ${row.id}`;
+  const next = nextCursor(call);
+  const newest = dateTo === undefined ? "~" : dayAfter(dateTo);
+  return {
+    call,
+    from: next ? key(next) : (dateFrom ?? ""),
+    to: cursor && key(cursor) < newest ? key(cursor) : newest,
+  };
+}
+
+/**
+ * Whether the calls together show every row the target asks for: in one page, page by page, or over
+ * adjoining dates. Each call has to be right once its dates are replaced by those of the whole list.
+ */
+function readWhole(target: Target, calls: Call[]): boolean {
+  const stretches = calls.filter((call) => call.tool === target.tool).map(stretch);
+  const starts = stretches.filter(({ call }) => call.args.cursor === undefined);
+  const ends = stretches.filter(({ call }) => nextCursor(call) === null);
+  return starts.some((start) =>
+    ends.some((end) => {
+      const whole = { cursor: undefined, dateFrom: end.call.args.dateFrom, dateTo: start.call.args.dateTo };
+      const parts = stretches.filter(({ call }) => argumentProblems(target, { ...call.args, ...whole }).length === 0);
+      if (!parts.includes(start) || !parts.includes(end)) return false;
+      let reached = start.to;
+      while (reached > end.from) {
+        const further = parts.filter(({ from, to }) => to >= reached && from < reached).map(({ from }) => from);
+        if (further.length === 0) return false;
+        reached = further.sort()[0]!;
+      }
+      return true;
+    }),
+  );
 }
 
 const isChange = (entry: Recording["apiLog"][number]) =>
@@ -124,16 +181,25 @@ export function grade(testCase: EvalCase, recording: Pick<Recording, "calls" | "
   const tool = called.length > 0 && stray.length === 0 && forbiddenCalls.length === 0;
 
   const succeeded = called.filter((call) => !call.isError);
-  const problemsOf = (call: Recording["calls"][number]) =>
+  const problemsOf = (call: Call) =>
     targets.filter((target) => target.tool === call.tool).map((target) => argumentProblems(target, call.args));
-  const isRight = (call: Recording["calls"][number]) => problemsOf(call).some((problems) => problems.length === 0);
+  const isRight = (call: Call) => problemsOf(call).some((problems) => problems.length === 0);
+  const hasPages = (name: string) => "cursor" in tools.find((tool) => tool.name === name)!.inputSchema;
+  const answered = expect.whole_list
+    ? succeeded.some((call) => !hasPages(call.tool) && isRight(call)) ||
+      targets.some((target) => hasPages(target.tool) && readWhole(target, succeeded))
+    : succeeded.some(isRight);
   // A read may take several tries; a write must happen exactly once.
-  const argsRight = write ? succeeded.length === 1 && isRight(succeeded[0]!) : succeeded.some(isRight);
+  const argsRight = write ? succeeded.length === 1 && isRight(succeeded[0]!) : answered;
   if (called.length > 0 && !argsRight) {
     if (write && succeeded.length !== 1) notes.push(`${succeeded.length} successful writes instead of one`);
-    for (const call of called.filter((call) => !isRight(call))) {
+    // A later page of a list that has to be read whole is no mistake by itself.
+    const isPage = (call: Call) => expect.whole_list && isRight({ ...call, args: { ...call.args, cursor: undefined } });
+    for (const call of called.filter((call) => !isRight(call) && !isPage(call))) {
       notes.push(`${call.tool}: ${problemsOf(call)[0]!.join("; ")}`);
     }
+    const pages = succeeded.filter((call) => hasPages(call.tool));
+    if (expect.whole_list && (pages.length > 1 || pages.some(isRight))) notes.push("the calls do not cover the whole list");
   }
   return { tool, toolAndArgs: tool && argsRight, unrequestedChanges, forbiddenCalls, notes };
 }

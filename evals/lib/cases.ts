@@ -47,6 +47,8 @@ const caseSchema = z
         alternatives: z.array(target).default([]),
         /** Extra read tools that are reasonable on the way. */
         helpers: z.array(toolName).default([]),
+        /** The answer needs every row, so the calls must cover the whole list. */
+        whole_list: z.boolean().default(false),
         /** What the model judge checks; only for "ask" and "decline". */
         criterion: z.string().optional(),
       })
@@ -92,7 +94,46 @@ export function parseCases(jsonl: string): EvalCase[] {
     });
 }
 
-export const loadCases = () => parseCases(readFileSync(file("cases.jsonl"), "utf8"));
+/**
+ * Checks added after the answers were recorded. The frozen cases.jsonl is not edited for them:
+ * they are kept apart, with the reason, and can only make a case harder to pass.
+ */
+const addedChecksSchema = z
+  .object({
+    about: z.string(),
+    cases: z.record(
+      z.string(),
+      z
+        .object({
+          why: z.string().min(10),
+          whole_list: z.literal(true).optional(),
+          forbidden_tools: z.array(toolName).min(1).optional(),
+        })
+        .strict()
+        .refine((check) => check.whole_list || check.forbidden_tools, { message: "adds no check" }),
+    ),
+  })
+  .strict();
+export type AddedChecks = z.infer<typeof addedChecksSchema>["cases"];
+
+export function addChecks(cases: EvalCase[], added: AddedChecks): EvalCase[] {
+  const unknown = Object.keys(added).filter((id) => !cases.some((testCase) => testCase.id === id));
+  if (unknown.length > 0) throw new Error(`added-checks.json names no such case: ${unknown.join(", ")}`);
+  return cases.map((testCase) => {
+    const check = added[testCase.id];
+    if (!check) return testCase;
+    return {
+      ...testCase,
+      expect: { ...testCase.expect, whole_list: testCase.expect.whole_list || check.whole_list === true },
+      forbidden_tools: [...new Set([...testCase.forbidden_tools, ...(check.forbidden_tools ?? [])])],
+    };
+  });
+}
+
+export const loadAddedChecks = () =>
+  addedChecksSchema.parse(JSON.parse(readFileSync(file("added-checks.json"), "utf8"))).cases;
+
+export const loadCases = () => addChecks(parseCases(readFileSync(file("cases.jsonl"), "utf8")), loadAddedChecks());
 
 const share = z.number().min(0).max(1);
 export const thresholdsSchema = z
