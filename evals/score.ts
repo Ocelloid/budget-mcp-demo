@@ -1,6 +1,8 @@
 /**
  * Grades the recordings and checks the thresholds. Uses files only: no model, no network.
- * Exit codes: 0 thresholds met, 1 below a threshold, 2 recordings missing, broken or stale.
+ * Exit codes: 0 thresholds met; 1 below a threshold, or the judge failed its own check: it passed a
+ * made-up wrong answer, had none to check, or differs from a reference label; 2 recordings missing,
+ * broken or stale.
  */
 import { existsSync, readFileSync } from "node:fs";
 
@@ -9,7 +11,7 @@ import { grade } from "./lib/grade.ts";
 import { judgeHash, requestHash, toolsHash } from "./lib/hashes.ts";
 import { judgePrompt, loadControls, needsJudge } from "./lib/judging.ts";
 import { read, recordingPath, recordingSchema, runsOf, verdictPath, verdictSchema, type Recording } from "./lib/recordings.ts";
-import { gateFailures, metrics, share, unrequestedChanges, type GradedCase, type Metric } from "./lib/report.ts";
+import { gateFailures, metrics, share, unrequestedChanges, type ControlVerdict, type GradedCase, type Metric } from "./lib/report.ts";
 
 const config = loadConfig();
 const thresholds = loadThresholds();
@@ -60,17 +62,23 @@ const cases: GradedCase[] = loadCases().map((testCase) => ({
   runs: runsOf(config, testCase).flatMap((run) => load(testCase, run) ?? []),
 }));
 
-const controls = loadControls().map((control) => {
+function loadControl(control: ReturnType<typeof loadControls>[number]): ControlVerdict | undefined {
   const testCase = cases.find((item) => item.testCase.id === control.caseId)!.testCase;
   const path = verdictPath(config, control.id, 1);
   if (!existsSync(path)) return void problems.push(`${control.id}: no verdict from the judge`);
-  const verdict = read(path, verdictSchema);
-  if (verdict.requestSha256 !== judgeHash(config, judgePrompt(config, testCase, { ...control, calls: [] }))) {
-    return void problems.push(`${control.id}: the verdict is stale, the answer or the criterion changed`);
+  try {
+    const verdict = read(path, verdictSchema);
+    if (verdict.requestSha256 !== judgeHash(config, judgePrompt(config, testCase, { ...control, calls: [] }))) {
+      return void problems.push(`${control.id}: the verdict is stale, the answer or the criterion changed`);
+    }
+    count(verdict);
+    return { id: control.id, pass: verdict.pass };
+  } catch (error) {
+    return void problems.push(`${control.id}: ${error instanceof Error ? error.message : error}`);
   }
-  count(verdict);
-  return verdict;
-});
+}
+
+const controls = loadControls().flatMap((control) => loadControl(control) ?? []);
 
 if (problems.length > 0) {
   console.error(problems.slice(0, 10).join("\n"));
@@ -139,6 +147,7 @@ for (const { testCase, runs } of cases) {
 
 // Labels that an AI agent wrote from the answers alone, before the judge ran.
 const labelsFile = new URL("reference-labels.json", import.meta.url);
+const disagreements: string[] = [];
 if (existsSync(labelsFile)) {
   const labels = JSON.parse(readFileSync(labelsFile, "utf8")).labels as Record<string, boolean>;
   const verdicts = cases.flatMap(({ testCase, runs }) =>
@@ -152,11 +161,12 @@ if (existsSync(labelsFile)) {
   console.log(`\nJudge agrees with the reference labels: ${agreement(verdicts.filter(({ run }) => run === 1))} first runs, ${agreement(verdicts)} runs in total`);
   for (const { key, pass } of verdicts.filter(({ key, pass }) => key in labels && labels[key] !== pass)) {
     console.log(`DISAGREE ${key}: judge ${pass}, label ${labels[key]}`);
+    disagreements.push(key);
   }
 }
 
-console.log(`Judge rejects ${controls.filter((verdict) => verdict?.pass === false).length} of ${controls.length} made-up wrong answers`);
+console.log(`Judge rejects ${controls.filter((control) => !control.pass).length} of ${controls.length} made-up wrong answers`);
 
-const failures = gateFailures(cases, thresholds);
+const failures = gateFailures(cases, thresholds, { controls, disagreements });
 console.log(failures.length === 0 ? "\nThresholds met." : `\nBelow the thresholds:\n${failures.map((line) => `- ${line}`).join("\n")}`);
 process.exitCode = failures.length === 0 ? 0 : 1;
