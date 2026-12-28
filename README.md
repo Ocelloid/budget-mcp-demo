@@ -13,7 +13,7 @@ You need Node.js 22.18 or newer and pnpm. No account, key or network is needed a
 
 ```bash
 pnpm install
-pnpm test        # 126 tests, on free local ports
+pnpm test        # 128 tests, on free local ports
 pnpm demo:oauth  # the complete OAuth flow, step by step; add 2025-11-25 for the older revision
 pnpm eval:score  # grades the recorded answers against the thresholds
 ```
@@ -47,7 +47,7 @@ URLs must use https, except for localhost.
 
 | Check | Size |
 |---|---|
-| Server tests: tools, API errors, tokens, scopes, the full OAuth flow, both transports. Most run in both revisions | 110 tests |
+| Server tests: tools, API errors, tokens, scopes, the full OAuth flow, both transports. Most run in both revisions | 112 tests |
 | Grader tests, on made-up answers | 14 tests |
 | The tools compared with the recordings are the ones a client gets, in both revisions | 2 tests |
 | Recorded model answers | 250 runs of 90 cases |
@@ -63,6 +63,8 @@ All tests pass on Linux with Node.js 22, 24 and 26. CI repeats them on 22 and 24
 | `budget:write` (5) | `accounts_create`, `transactions_create`, `transactions_confirm`, `transactions_delete` (destructive), `plans_create` |
 
 The server was extracted from a private budget tracker, which is not part of this repository. One of its tools, which triggers a maintenance job for all recurring payments, is left out on purpose: an administrative job should not be one model decision away.
+
+An argument that a tool does not know is an error. By default it would be dropped silently, and a call with `statuses: "planned"` would record an actual expense.
 
 ## Protocol revisions
 

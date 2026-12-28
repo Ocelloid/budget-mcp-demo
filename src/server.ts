@@ -1,9 +1,8 @@
 import { McpServer, requireScopes } from "@modelcontextprotocol/server";
-import { z } from "zod";
 
 import { createApiClient } from "./api-client.ts";
 import type { ApiConfig } from "./config.ts";
-import { READ_SCOPE, tools } from "./tools.ts";
+import { argumentsOf, READ_SCOPE, tools } from "./tools.ts";
 
 export interface ServerOptions {
   /**
@@ -27,7 +26,7 @@ export function buildServer(config: ApiConfig, options: ServerOptions): McpServe
       {
         title: tool.title,
         description: tool.description,
-        inputSchema: z.object(tool.inputSchema),
+        inputSchema: argumentsOf(tool),
         annotations: tool.annotations,
         // Over HTTP a missing scope is answered with 403 before the tool runs.
         scopeChallenge: requireScopes(...needed),
