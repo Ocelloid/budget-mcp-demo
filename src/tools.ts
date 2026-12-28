@@ -66,6 +66,18 @@ function writeTool<S extends ZodRawShape>(
 const published = (format: "uuid" | "date", schema: z.ZodType<string>, message: string) =>
   z.string().refine((value) => schema.safeParse(value).success, message).meta({ format });
 
+/**
+ * An object that rejects keys it does not know. A plain z.object drops them silently: a call with
+ * `statuses: "planned"` created an actual transaction, because `status` has a default.
+ * The published schema stays as it was. `additionalProperties: false` would change all 18 tool
+ * definitions, and the recorded eval answers are tied to them.
+ */
+const strict = <S extends ZodRawShape>(shape: S) =>
+  z.strictObject(shape).meta({ additionalProperties: undefined });
+
+/** What the arguments of a call are checked against, by the server and by the eval grader. */
+export const argumentsOf = (tool: Tool) => strict(tool.inputSchema);
+
 // Any 8-4-4-4-12 hex ID. In zod 4 z.uuid() also checks the version digit, which zod 3 did not.
 const id = published("uuid", z.guid(), "Expected an ID in UUID format");
 const currency = z.enum(["RUB", "USD", "EUR", "GEL"]);
@@ -127,6 +139,7 @@ export const tools: Tool[] = [
       "nextCursor, pass it back as cursor with the same filters to get the next page.",
     inputSchema: {
       limit: z.number().int().min(1).max(50).default(20),
+      // Not strict: the cursor is the API's own value, so a field unknown here is not the caller's mistake.
       cursor: z
         .object({ date, id })
         .optional()
@@ -216,7 +229,7 @@ export const tools: Tool[] = [
       description: z.string().max(500).optional(),
       items: z
         .array(
-          z.object({
+          strict({
             fromAccountId: id,
             categoryId: id.optional(),
             amount: z.number().positive(),

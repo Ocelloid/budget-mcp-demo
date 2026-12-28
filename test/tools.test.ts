@@ -325,6 +325,27 @@ for (const revision of REVISIONS) {
         assert.deepEqual(api.log, []);
       });
 
+      it("rejects an argument it does not know instead of dropping it", async () => {
+        const expense = { type: "expense", fromAccountId: ids.cash, amount: 1, currency: "USD", date: "2026-05-15" };
+        // "statuses" used to be dropped, and the default status made this an actual expense.
+        assert.match(
+          await session.fail("transactions_create", { ...expense, statuses: "planned" }),
+          /Unrecognized key: "statuses"/,
+        );
+        assert.match(await session.fail("transactions_list", { acountId: ids.cash }), /Unrecognized key: "acountId"/);
+        const item = { fromAccountId: ids.cash, amount: 100, currency: "USD" };
+        assert.match(
+          await session.fail("plans_create", { name: "Desk", plannedDate: "2026-06-01", items: [{ ...item, note: "oak" }] }),
+          /Unrecognized key: "note"/,
+        );
+        assert.deepEqual(api.log, []);
+
+        // A cursor is the API's own value and goes back as it came: a field unknown here must not stop the next page.
+        const first = await session.call("transactions_list", { limit: 1 });
+        const second = await session.call("transactions_list", { limit: 1, cursor: { ...first.nextCursor, sort: "date" } });
+        assert.notEqual(second.items[0].id, first.items[0].id);
+      });
+
       it("passes API errors on with their code", async () => {
         assert.match(await session.fail("accounts_get", { id: MISSING_ID }), /NOT_FOUND/);
         const text = await session.fail("transactions_create", {

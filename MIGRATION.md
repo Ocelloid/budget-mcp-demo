@@ -77,7 +77,7 @@ await transport.finishAuth(new URL(callbackUrl).searchParams);
 
 **Configuration errors.** `serveStdio` calls your function when the first message arrives. Read environment variables before that, or a missing one is reported only after a client connects.
 
-**The published JSON Schemas change slightly.** Names, titles, descriptions and annotations stayed identical here. `$schema` is now 2020-12, `$ref` is expanded, IDs and dates gain a `pattern` (see the next item), and `additionalProperties: false` and `execution.taskSupport` are gone. Unknown fields are dropped silently, as before.
+**The published JSON Schemas change slightly.** Names, titles, descriptions and annotations stayed identical here. `$schema` is now 2020-12, `$ref` is expanded, IDs and dates gain a `pattern` (see the next item), and `additionalProperties: false` and `execution.taskSupport` are gone.
 
 **zod 4 writes regular expressions into the JSON Schema.** Every ID and date gets one next to its `format`: 79 characters for an ID, 203 for a date. The input schemas of these 18 tools grew from 5,114 to 7,021 characters, and Claude Code, run as in these evals, sent all of them to the model with every request. The same one-turn request in Claude Code 2.1.356 went from 4,115 input tokens to 5,883.
 
@@ -91,6 +91,12 @@ const id = published("uuid", z.guid(), "Expected an ID in UUID format");
 ```
 
 With this the schemas take 4,787 characters and the request 3,997 tokens. If you have evals, record them again after the move: the descriptions can stay identical while the model gets different definitions.
+
+**Unknown arguments are dropped silently.** `z.object(...)` strips keys it does not know, in v1 and in v2. A call with `statuses: "planned"` created an actual transaction: the misspelled field was dropped, and `status` has a default. `z.strictObject(...)` makes such a call an error. It also puts `additionalProperties: false` into every published schema; this server leaves that out again, so the tool definitions stay the ones its evals were recorded with:
+
+```ts
+z.strictObject(shape).meta({ additionalProperties: undefined })
+```
 
 ## Checklist
 
